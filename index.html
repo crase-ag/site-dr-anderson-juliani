@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B111E">
+<title>Dr. Anderson Juliani · Cardiologista em Balneário Camboriú</title>
+<meta name="description" content="Cardiologia clínica e do esporte em Balneário Camboriú. Consulta sem pressa, plano claro e acompanhamento para você viver mais e treinar sem medo. CRM/SC 23.173 · RQE 27.868.">
+<meta property="og:title" content="Dr. Anderson Juliani · Cardiologista">
+<meta property="og:description" content="Cuido do seu coração para você viver mais e treinar sem medo. Cardiologia clínica e do esporte em Balneário Camboriú.">
+<meta property="og:image" content="assets/dr-anderson.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Physician","name":"Dr. Anderson Juliani","medicalSpecialty":["Cardiovascular","SportsMedicine"],"telephone":"+55 47 99136-7710","address":{"@type":"PostalAddress","streetAddress":"R. Arthur Max Doose, 153 - Pioneiros","addressLocality":"Balneário Camboriú","addressRegion":"SC","postalCode":"88331-085","addressCountry":"BR"},"openingHours":"Mo-Fr 08:00-17:30","url":"https://drandersonjuliani.com.br/","sameAs":["https://www.instagram.com/dr.anderson_juliani/"]}
+</script>
+<style>
+/* Psicologia das cores, mantendo a identidade atual (marinho + dourado):
+   marinho  = confiança, competência e calma (base de tudo)
+   dourado  = valor e cuidado premium (só nos destaques, nunca em bloco grande)
+   vermelho = coração e urgência (só na linha do pulso e nos sinais de alerta)
+   verde    = ação segura, o "pode ir" do WhatsApp (só no botão de agendar)
+   papel    = clareza e respiro nas seções de leitura (como os posts claros do Instagram) */
+:root{
+  --noite:#0B111E; --marinho:#131D34; --marinho-2:#1A2744; --linha:rgba(248,250,252,.09);
+  --ouro:#F8C630; --ouro-esc:#C99A12; --ouro-suave:rgba(248,198,48,.12);
+  --texto:#F8FAFC; --mudo:#A3B0C2; --pulso:#E5484D;
+  --papel:#F5F3EE; --papel-2:#ECE8DF; --tinta:#0F1729; --tinta-2:#4A5568;
+  --zap:#1FAF55; --zap-esc:#178A43;
+  --raio:18px; --sombra:0 24px 60px -24px rgba(0,0,0,.55);
+  --serif:"Playfair Display",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--noite);color:var(--texto);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.cont{width:min(100% - 32px,1160px);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.6vw,46px)}
+em{font-style:italic;color:var(--ouro)}
+.olho{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.olho::before{content:"";width:26px;height:1px;background:currentColor}
+.lead{color:var(--mudo);font-size:clamp(16px,1.8vw,18px);max-width:60ch}
+section{padding:clamp(72px,10vw,120px) 0;position:relative}
+.claro{background:var(--papel);color:var(--tinta)}
+.claro .lead,.claro p{color:var(--tinta-2)}
+.claro em{color:#9A7408}
+.claro .olho{color:#9A7408}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-zap{background:var(--zap);color:#fff;box-shadow:0 12px 30px -12px rgba(31,175,85,.7)}
+.btn-zap:hover{background:var(--zap-esc)}
+.btn-ouro{background:var(--ouro);color:var(--noite)}
+.btn-ouro:hover{background:#ffd451}
+.btn-linha{border-color:rgba(248,198,48,.55);color:var(--ouro);background:transparent}
+.btn-linha:hover{background:var(--ouro-suave)}
+.claro .btn-linha{border-color:var(--tinta);color:var(--tinta)}
+.claro .btn-linha:hover{background:var(--papel-2)}
+.btn svg{width:19px;height:19px}
+
+/* topo */
+@media (max-width:640px){.fx-mais{display:none}.abas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 22px;padding:0 16px 6px;scrollbar-width:none}.aba{white-space:nowrap;flex:none}}
+.faixa{background:#070B14;color:var(--mudo);font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.faixa b{color:var(--texto);font-weight:600}
+header.topo{position:sticky;top:0;z-index:50;background:rgba(11,17,30,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo .cont{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.marca img{height:26px;width:auto}
+.topo nav{display:flex;gap:26px}
+.topo nav a{text-decoration:none;font-size:14px;color:var(--mudo);transition:color .2s}
+.topo nav a:hover{color:var(--texto)}
+.topo .btn{min-height:42px;padding:0 20px;font-size:14px}
+.menu-bt{display:none;background:none;border:0;color:var(--texto);width:44px;height:44px;cursor:pointer}
+.menu-bt svg{width:26px;height:26px}
+@media (max-width:920px){
+  .topo nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--noite);border-bottom:1px solid var(--linha);padding:8px 16px 18px;transform:translateY(-130%);transition:transform .3s;z-index:-1}
+  .topo nav.aberto{transform:none}
+  .topo nav a{padding:14px 4px;border-bottom:1px solid var(--linha);font-size:16px}
+  .menu-bt{display:grid;place-items:center}
+  .topo .btn-ouro{display:none}
+}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,90px) 0 0;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% 20%,rgba(248,198,48,.10),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(26,39,68,.9),transparent 70%),var(--noite)}
+.hero .cont{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(38px,6.2vw,70px);margin:18px 0 20px}
+.hero .lead{margin-bottom:30px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.obs{margin-top:16px;font-size:13px;color:var(--mudo)}
+.provas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;margin:40px 0 clamp(40px,6vw,80px)}
+.provas div{background:rgba(19,29,52,.7);padding:18px}
+.provas b{display:block;font:600 21px/1.15 var(--serif);color:var(--ouro);margin-bottom:4px}
+.provas span{font-size:13px;color:var(--mudo);line-height:1.45;display:block}
+.foto-hero{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:420px}
+.foto-hero img{position:relative;z-index:2;width:min(100%,470px);-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 52%,transparent 88%);mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 52%,transparent 88%)}
+.foto-hero .aro{position:absolute;z-index:1;width:88%;aspect-ratio:1;bottom:12%;left:50%;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(248,198,48,.28);box-shadow:inset 0 0 120px rgba(248,198,48,.08)}
+.selo{position:absolute;z-index:3;left:0;bottom:18%;background:rgba(11,17,30,.88);backdrop-filter:blur(8px);border:1px solid var(--linha);border-radius:14px;padding:12px 16px;font-size:13px;line-height:1.4;box-shadow:var(--sombra)}
+.selo b{display:block;font-size:14px}
+.selo small{color:var(--mudo)}
+.ecg{position:absolute;left:0;right:0;width:100%;bottom:30%;height:90px;z-index:0;opacity:.55;pointer-events:none}
+.ecg path{stroke:var(--pulso);stroke-width:2;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;animation:pulso 4.5s linear infinite}
+@keyframes pulso{to{stroke-dashoffset:0}}
+@media (max-width:860px){
+  .hero .cont{grid-template-columns:1fr}
+  .foto-hero{order:-1;min-height:0;margin-bottom:-10px}
+  .foto-hero img{width:min(78%,340px)}
+  .selo{left:2%;bottom:14%;font-size:12px;padding:10px 12px}
+  .provas{grid-template-columns:1fr;margin-top:30px}
+  .provas div{display:flex;gap:14px;align-items:baseline}
+  .provas b{font-size:18px;min-width:90px}
+}
+
+/* faz sentido */
+.sentido .cont{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:center}
+.sentido figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,23,41,.5)}
+.sentido figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.sentido figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(11,17,30,.92));color:#fff;font:italic 500 19px/1.35 var(--serif)}
+.sentido h2{margin:14px 0 18px}
+.lista-sentido{list-style:none;display:grid;gap:12px;margin:26px 0 30px}
+.lista-sentido li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--papel-2);border-radius:14px;padding:16px 18px;color:var(--tinta);font-size:15.5px}
+.lista-sentido li svg{color:#9A7408;margin-top:2px}
+@media (max-width:860px){.sentido .cont{grid-template-columns:1fr}.sentido figure{max-width:420px}}
+
+/* seletor de perfil */
+.perfis{background:linear-gradient(180deg,var(--noite),var(--marinho) 60%,var(--noite))}
+.cab{max-width:720px;margin-bottom:40px}
+.cab h2{margin:14px 0 14px}
+.abas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.aba{display:flex;align-items:center;gap:10px;background:rgba(248,250,252,.04);border:1px solid var(--linha);color:var(--texto);border-radius:999px;padding:12px 18px;font:500 14.5px var(--sans);cursor:pointer;transition:all .2s}
+.aba:hover{border-color:rgba(248,198,48,.4)}
+.aba[aria-selected="true"]{background:var(--ouro);color:var(--noite);border-color:var(--ouro);font-weight:600}
+.painel{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border:1px solid var(--linha);border-radius:24px;overflow:hidden;background:rgba(11,17,30,.6)}
+.painel[hidden]{display:none}
+.painel .txt{padding:clamp(24px,4vw,44px)}
+.painel h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.painel p{color:var(--mudo)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 30px}
+.duas h4{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.duas .alerta h4{color:#FF8A8D}
+.duas .faz h4{color:var(--ouro)}
+.duas ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+.duas li{display:flex;gap:10px;align-items:flex-start;color:#D5DCE6}
+.duas .alerta li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pulso);margin-top:8px;flex:none;box-shadow:0 0 0 4px rgba(229,72,77,.15)}
+.duas .faz li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ouro);margin-top:8px;flex:none;transform:rotate(45deg)}
+.painel .lado{position:relative;background:var(--marinho-2);min-height:300px}
+.painel .lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.painel .lado .frase{position:absolute;inset:auto 0 0 0;padding:70px 24px 24px;background:linear-gradient(transparent,rgba(11,17,30,.95));font:italic 500 18px/1.4 var(--serif)}
+@media (max-width:860px){.painel{grid-template-columns:1fr}.painel .lado{min-height:260px;order:-1}.duas{grid-template-columns:1fr}}
+
+/* esporte */
+.esporte{background:var(--noite);overflow:hidden}
+.esporte .cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,70px);align-items:center}
+.esporte .foto{position:relative;border-radius:24px;overflow:hidden}
+.esporte .foto img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.esporte .foto .tag{position:absolute;left:16px;top:16px;background:var(--ouro);color:var(--noite);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.esporte h2{margin:14px 0 16px}
+.grade-esp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.grade-esp div{border:1px solid var(--linha);border-radius:14px;padding:16px;background:rgba(19,29,52,.5)}
+.grade-esp b{display:block;font-size:15px;margin-bottom:4px}
+.grade-esp span{font-size:13.5px;color:var(--mudo);line-height:1.5;display:block}
+.citacao{border-left:2px solid var(--ouro);padding:4px 0 4px 18px;font:italic 500 19px/1.45 var(--serif);color:#E7ECF3;margin-bottom:28px}
+@media (max-width:860px){.esporte .cont{grid-template-columns:1fr}.grade-esp{grid-template-columns:1fr}}
+
+/* consulta */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p;margin-top:10px}
+.passo{background:#fff;border:1px solid var(--papel-2);border-radius:var(--raio);padding:26px 22px;position:relative}
+.passo::before{counter-increment:p;content:"0" counter(p);font:600 15px var(--serif);color:#9A7408;display:block;margin-bottom:28px}
+.passo::after{content:"";position:absolute;left:22px;right:22px;top:50px;height:1px;background:var(--papel-2)}
+.passo h3{font-size:21px;margin-bottom:8px;color:var(--tinta)}
+.passo p{font-size:14.5px}
+.levar{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;background:var(--tinta);color:var(--texto);border-radius:var(--raio);padding:22px 26px}
+.levar b{font:600 18px var(--serif);color:var(--ouro)}
+.levar span{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#D5DCE6}
+@media (max-width:900px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+/* exames */
+.exames .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exame{border:1px solid var(--linha);border-radius:var(--raio);padding:26px;background:linear-gradient(180deg,rgba(26,39,68,.6),rgba(11,17,30,.4))}
+.exame .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ouro-suave);color:var(--ouro);margin-bottom:18px}
+.exame .ic svg{width:24px;height:24px}
+.exame h3{font-size:24px;margin-bottom:4px}
+.exame .sub{font-size:13px;color:var(--ouro);margin-bottom:10px;display:block}
+.exame p{font-size:14.5px;color:var(--mudo)}
+.nao{margin-top:18px;border:1px dashed rgba(248,250,252,.16);border-radius:var(--raio);padding:4px 22px}
+.nao summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.nao summary::-webkit-details-marker{display:none}
+.nao summary::after{content:"+";font:400 24px var(--sans);color:var(--ouro)}
+.nao[open] summary::after{content:"–"}
+.nao p{color:var(--mudo);font-size:14.5px;padding-bottom:18px}
+@media (max-width:860px){.exames .grade{grid-template-columns:1fr}}
+
+/* particular */
+.particular{background:var(--marinho)}
+.particular .cont{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,70px);align-items:center}
+.particular img{border-radius:22px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.grande{font:italic 500 clamp(26px,3.4vw,38px)/1.25 var(--serif);margin:16px 0 18px}
+.grande span{color:var(--ouro)}
+@media (max-width:860px){.particular .cont{grid-template-columns:1fr}}
+
+/* sobre */
+.sobre .cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.mosaico{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.mosaico img{border-radius:18px;width:100%;height:100%;object-fit:cover}
+.mosaico .a{grid-row:span 2;aspect-ratio:3/4.3}
+.mosaico .b,.mosaico .c{aspect-ratio:1}
+.mosaico figure{position:relative}
+.mosaico figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,17,30,.82);color:#fff;font-size:11.5px;padding:6px 10px;border-radius:999px}
+.sobre h2{margin:14px 0 18px}
+.sobre p+p{margin-top:14px}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 28px}
+.cred span{background:#fff;border:1px solid var(--papel-2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--tinta)}
+@media (max-width:860px){.sobre .cont{grid-template-columns:1fr}}
+
+/* conteúdos */
+.conteudos .topo-c{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,22vw,230px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 18px;margin:0 -16px;scrollbar-width:thin;scrollbar-color:var(--ouro-esc) transparent}
+.reel{scroll-snap-align:start;text-decoration:none;display:block}
+.reel .capa{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:var(--marinho)}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel:hover img{transform:scale(1.05)}
+.reel .play{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(11,17,30,.7);display:grid;place-items:center}
+.reel .play svg{width:14px;height:14px;fill:#fff;stroke:none}
+.reel b{display:block;font-size:14px;line-height:1.35;margin-top:10px;font-weight:600}
+.reel small{color:var(--ouro);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* faq */
+.faq .cont{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px)}
+.faq details{border-bottom:1px solid var(--papel-2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 17px/1.4 var(--sans);color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;margin-top:6px;border-right:2px solid #9A7408;border-bottom:2px solid #9A7408;transform:rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 0 22px;font-size:15.5px}
+@media (max-width:860px){.faq .cont{grid-template-columns:1fr}}
+
+/* contato */
+.contato{background:radial-gradient(800px 400px at 100% 0%,rgba(248,198,48,.08),transparent 60%),var(--noite)}
+.contato .cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,60px)}
+.contato h2{margin:14px 0 16px}
+.dados{list-style:none;display:grid;gap:16px;margin:28px 0}
+.dados li{display:flex;gap:14px;align-items:flex-start}
+.dados .ic{width:42px;height:42px;border-radius:12px;background:var(--ouro-suave);color:var(--ouro);display:grid;place-items:center;flex:none}
+.dados b{display:block;font-size:15px}
+.dados span,.dados a{font-size:14.5px;color:var(--mudo);text-decoration:none}
+.form{background:var(--marinho);border:1px solid var(--linha);border-radius:24px;padding:clamp(22px,4vw,36px)}
+.form h3{font-size:26px;margin-bottom:6px}
+.form>p{color:var(--mudo);font-size:14.5px;margin-bottom:22px}
+.campo{display:grid;gap:6px;margin-bottom:14px}
+.campo label{font-size:13px;font-weight:600;color:#D5DCE6}
+.campo input,.campo select,.campo textarea{width:100%;background:var(--noite);border:1px solid rgba(248,250,252,.14);border-radius:12px;padding:14px;color:var(--texto);font:400 15px var(--sans)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--ouro);outline-offset:1px;border-color:transparent}
+.campo textarea{min-height:84px;resize:vertical}
+.form .btn{width:100%;margin-top:6px}
+.form small{display:block;color:var(--mudo);font-size:12px;margin-top:12px;text-align:center}
+.mapa{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid var(--linha);height:220px}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+@media (max-width:860px){.contato .cont{grid-template-columns:1fr}}
+
+/* rodapé */
+footer{background:#070B14;border-top:1px solid var(--linha);padding:50px 0 100px;font-size:14px;color:var(--mudo)}
+footer .linha1{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .linha1 img{height:24px;width:auto;margin-bottom:12px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--texto)}
+.aviso{margin-top:30px;padding-top:22px;border-top:1px solid var(--linha);font-size:12.5px;line-height:1.6}
+.dev-franzano{text-align:center;margin-top:26px}
+.dev-franzano a{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#7D8796;text-decoration:none;opacity:.8}
+.dev-franzano a:hover{opacity:1}
+.dev-franzano img{height:18px;width:auto}
+
+/* barra fixa e botão flutuante */
+.flutua{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,175,85,.8);transition:transform .2s}
+.flutua:hover{transform:scale(1.06)}
+.flutua svg{width:30px;height:30px;fill:#fff}
+.flutua::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--zap);animation:onda 2.4s ease-out infinite}
+@keyframes onda{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+
+/* revelar */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.ecg path,.flutua::before{animation:none}.ecg path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pressao" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13l3-3M9 3h6"/></symbol>
+  <symbol id="i-holter" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 12h1.5l1-2 1.5 4 1-2H15"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-remedio" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+</svg>
+
+<div class="faixa"><b>CRM/SC 23.173 · RQE 27.868</b><span class="fx-mais"> · Cardiologia Clínica e do Esporte · Balneário Camboriú e online</span></div>
+
+<header class="topo">
+  <div class="cont">
+    <a class="marca" href="#inicio" aria-label="Dr. Anderson Juliani, início"><img src="assets/logo.png" alt="Dr. Anderson Juliani · Cardiologista" width="738" height="98"></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="#por-onde">Para quem é</a>
+      <a href="#esporte">Cardiologia do esporte</a>
+      <a href="#consulta">A consulta</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#conteudos">Conteúdos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-ouro" href="#contato">Agendar consulta</a>
+    <button class="menu-bt" id="menu-bt" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="cont">
+    <div>
+      <span class="olho">Cardiologista em Balneário Camboriú</span>
+      <h1>Cuido do seu coração para você <em>viver mais</em> e <em>treinar sem medo</em>.</h1>
+      <p class="lead">Cardiologia clínica e do esporte com consulta sem pressa, explicação clara e um plano que você entende. Para quem quer prevenir, controlar a pressão e o colesterol, ou treinar com segurança.</p>
+      <div class="acoes">
+        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-linha" href="#por-onde">Qual avaliação é a minha?</a>
+      </div>
+      <p class="obs">Atendimento particular, presencial e online. Não atendemos convênio.</p>
+      <div class="provas">
+        <div><b>RQE 27.868</b><span>Especialista registrado em Cardiologia</span></div>
+        <div><b>Clínica + Esporte</b><span>Da prevenção ao atleta, no mesmo cuidado</span></div>
+        <div><b>CBC 2026</b><span>Presente no 81º Congresso Brasileiro de Cardiologia</span></div>
+      </div>
+    </div>
+    <div class="foto-hero">
+      <svg class="ecg" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50h170l12-22 14 50 16-70 14 62 10-20h104l10-14 12 30 12-16h226"/></svg>
+      <div class="aro"></div>
+      <img src="assets/dr-anderson.webp" alt="Dr. Anderson Juliani, cardiologista, sorrindo de terno escuro" width="900" height="1350" fetchpriority="high">
+      <div class="selo"><b>Dr. Anderson Juliani</b><small>Cardiologia Clínica e do Esporte</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAZ SENTIDO -->
+<section class="claro sentido">
+  <div class="cont">
+    <figure class="rv">
+      <img src="assets/consultorio.webp" alt="Dr. Anderson Juliani sentado no consultório" width="432" height="1188" loading="lazy">
+      <figcaption>"Eu não gosto de simplesmente dizer: faça isso."</figcaption>
+    </figure>
+    <div class="rv">
+      <span class="olho">Como eu atendo</span>
+      <h2>Meu atendimento faz sentido <em>pra você</em> se...</h2>
+      <ul class="lista-sentido">
+        <li><svg class="i"><use href="#i-check"/></svg><span>Você acredita que cuidar do coração começa <b>antes</b> do infarto, do AVC, da pressão alta ou do colesterol alto.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Sua expectativa não é só sair com uma receita. É entender o que precisa ser tratado, o que pode ser prevenido e o que realmente muda o seu risco.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Você quer conhecer as opções, os benefícios e os riscos, e construir a estratégia junto com o seu médico.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Você busca tempo para ser ouvido, clareza para entender e profundidade para investigar.</span></li>
+      </ul>
+      <a class="btn btn-linha" href="#consulta">Ver como funciona a consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- SELETOR -->
+<section class="perfis" id="por-onde">
+  <div class="cont">
+    <div class="cab rv">
+      <span class="olho">Por onde você começa</span>
+      <h2>Escolha o que mais <em>parece com você</em></h2>
+      <p class="lead">Cada coração chega à consulta por um motivo. Veja o que merece atenção no seu caso e o que a avaliação faz por você.</p>
+    </div>
+
+    <div class="abas rv" role="tablist" aria-label="Perfis de paciente">
+      <button class="aba" role="tab" id="t-prevenir" aria-controls="p-prevenir" aria-selected="true">Quero prevenir</button>
+      <button class="aba" role="tab" id="t-pressao" aria-controls="p-pressao" aria-selected="false" tabindex="-1">Pressão ou colesterol alto</button>
+      <button class="aba" role="tab" id="t-treino" aria-controls="p-treino" aria-selected="false" tabindex="-1">Treino ou sou atleta</button>
+      <button class="aba" role="tab" id="t-infarto" aria-controls="p-infarto" aria-selected="false" tabindex="-1">Já tive infarto ou uso stent</button>
+    </div>
+
+    <div class="painel rv" role="tabpanel" id="p-prevenir" aria-labelledby="t-prevenir">
+      <div class="txt">
+        <h3>Prevenção cardiovascular</h3>
+        <p>Metade dos infartos acontece em quem nunca teve sintoma antes. A avaliação de risco existe para enxergar o problema enquanto ainda há tempo de agir.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Histórico familiar de infarto, AVC ou morte súbita</li><li>Mais de 40 anos sem check-up do coração</li><li>Sedentarismo, excesso de peso ou diabetes</li><li>Tabagismo, hoje ou no passado</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Cálculo do seu risco cardiovascular</li><li>Exames escolhidos para o seu perfil</li><li>Plano de prevenção individual</li><li>Metas claras de pressão, colesterol e hábitos</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero fazer uma avaliação de prevenção do coração." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero minha avaliação</a>
+      </div>
+      <div class="lado"><img src="assets/retrato-sorriso.webp" alt="" loading="lazy"><p class="frase">"Meu foco é reconhecer o risco enquanto ainda há tempo de agir."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-pressao" aria-labelledby="t-pressao" hidden>
+      <div class="txt">
+        <h3>Hipertensão e colesterol</h3>
+        <p>Pressão de 13 por 9 não é "normal" só porque sempre foi assim. E colesterol alto não dói: o dano nas artérias é silencioso e se acumula ano após ano.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Medidas repetidas perto de 13 por 9 ou acima</li><li>LDL alto, mesmo sem sintoma nenhum</li><li>Vontade de parar o remédio por conta própria</li><li>Dor de cabeça, cansaço ou falta de ar sem explicação</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Confirmação do diagnóstico (MAPA quando indicado)</li><li>Busca de lesão em coração, rins e vasos</li><li>Ajuste de remédio, dieta e atividade física</li><li>Acompanhamento até a meta ser atingida</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Tenho pressão ou colesterol alto e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero controlar com estratégia</a>
+      </div>
+      <div class="lado"><img src="assets/consultorio.webp" alt="" loading="lazy"><p class="frase">"Se 13 por 9 já virou algo normal na sua rotina, pare de normalizar."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-treino" aria-labelledby="t-treino" hidden>
+      <div class="txt">
+        <h3>Cardiologia do esporte</h3>
+        <p>Condicionamento físico não é sinônimo de artéria limpa. Antes de aumentar a intensidade, vale saber como o seu coração responde ao esforço.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Dor no peito, palpitação ou tontura no treino</li><li>Falta de ar desproporcional ao esforço</li><li>Morte súbita na família</li><li>Uso de anabolizantes, agora ou no passado</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Avaliação pré-participação esportiva</li><li>Diferenciar coração de atleta de doença</li><li>Orientação de intensidade, zonas e VO₂</li><li>Liberação e acompanhamento do treino</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Pratico esporte e quero uma avaliação cardiológica para treinar com segurança." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero treinar com segurança</a>
+      </div>
+      <div class="lado"><img src="assets/avaliacao.webp" alt="" loading="lazy" style="object-position:50% 30%"><p class="frase">"Treinar forte é importante. Treinar com segurança é essencial."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-infarto" aria-labelledby="t-infarto" hidden>
+      <div class="txt">
+        <h3>Depois do infarto ou do stent</h3>
+        <p>Depois de um susto, a pergunta é: posso voltar a viver normalmente? Na maioria dos casos, sim. E a atividade física com acompanhamento faz parte do tratamento.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Infarto, stent, cateterismo ou ponte de safena</li><li>Dúvida se pode parar a estatina</li><li>Medo de voltar a treinar</li><li>Sintomas novos aos esforços</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Revisão completa dos remédios e das metas</li><li>Prevenção de um novo evento</li><li>Plano de retorno gradual à atividade física</li><li>Seguimento próximo, presencial ou online</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Já tive infarto ou uso stent e quero agendar um acompanhamento." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero ser acompanhado</a>
+      </div>
+      <div class="lado"><img src="assets/congresso-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><p class="frase">"Voltar a treinar não é sobre coragem. É sobre fazer isso com segurança, no tempo certo."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPORTE -->
+<section class="esporte" id="esporte">
+  <div class="cont">
+    <div class="foto rv">
+      <img src="assets/treino.webp" alt="Dr. Anderson Juliani de roupa de treino olhando o mar" width="800" height="910" loading="lazy">
+      <span class="tag">Cardiologia do esporte</span>
+    </div>
+    <div class="rv">
+      <span class="olho">Para quem treina</span>
+      <h2>Performance de verdade é a que <em>dura a vida toda</em></h2>
+      <p class="lead">Corrida, musculação, bike, luta. O exercício é um dos melhores remédios para o coração, desde que a dose seja a certa para você. Eu também treino, e sei o quanto isso importa.</p>
+      <div class="grade-esp">
+        <div><b>Pré-participação</b><span>Antes de começar ou de subir de nível no treino.</span></div>
+        <div><b>Coração de atleta</b><span>Adaptação saudável ou doença que se parece com ela?</span></div>
+        <div><b>Hipertenso pode treinar?</b><span>Pode e deve, depois de avaliar pressão e risco.</span></div>
+        <div><b>Anabolizantes</b><span>Sobem o LDL e derrubam o HDL. Exigem acompanhamento de perto.</span></div>
+      </div>
+      <p class="citacao">Se até atletas de elite podem ter doença cardíaca silenciosa, a pergunta é simples: como está o seu coração?</p>
+      <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma avaliação de cardiologia do esporte." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar avaliação esportiva</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTA -->
+<section class="claro" id="consulta">
+  <div class="cont">
+    <div class="cab rv">
+      <span class="olho">A primeira consulta</span>
+      <h2>O que acontece quando você <em>senta na minha frente</em></h2>
+      <p class="lead">Como médico cardiologista, quero ser o gestor da sua saúde. Por isso a consulta é detalhada e termina com um plano, não com dúvidas.</p>
+    </div>
+    <div class="passos">
+      <div class="passo rv"><h3>Escuta</h3><p>Sua história, seus sintomas, sua rotina, seus treinos e o histórico da sua família. Sem pressa.</p></div>
+      <div class="passo rv"><h3>Investigação</h3><p>Exame físico, revisão dos exames que você já tem e o que mais for preciso, só o que fizer sentido.</p></div>
+      <div class="passo rv"><h3>Plano</h3><p>Você sai sabendo o que tratar, o que prevenir e o que fazer a partir de agora, com as opções explicadas.</p></div>
+      <div class="passo rv"><h3>Acompanhamento</h3><p>Retornos presenciais ou online para ajustar o caminho e acompanhar sua evolução.</p></div>
+    </div>
+    <div class="levar rv">
+      <b>Leve para a consulta</b>
+      <span><svg class="i"><use href="#i-doc"/></svg>Exames anteriores</span>
+      <span><svg class="i"><use href="#i-remedio"/></svg>Lista dos remédios em uso</span>
+      <span><svg class="i"><use href="#i-pressao"/></svg>Medidas de pressão feitas em casa</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMES -->
+<section class="exames" id="exames">
+  <div class="cont">
+    <div class="cab rv">
+      <span class="olho">Exames no consultório</span>
+      <h2>Exames que <em>completam</em> a avaliação</h2>
+      <p class="lead">Os exames são definidos na consulta, e você pode fazê-los onde preferir. No consultório, realizamos:</p>
+    </div>
+    <div class="grade">
+      <div class="exame rv"><div class="ic"><svg class="i"><use href="#i-pulso"/></svg></div><h3>Eletrocardiograma</h3><span class="sub">ECG · cerca de 10 minutos</span><p>Registra a atividade elétrica do coração e identifica arritmias, bloqueios e outras alterações. Rápido e indolor.</p></div>
+      <div class="exame rv"><div class="ic"><svg class="i"><use href="#i-pressao"/></svg></div><h3>MAPA</h3><span class="sub">Pressão arterial por 24 horas</span><p>Mostra o comportamento da pressão no seu dia a dia, inclusive à noite. Confirma o diagnóstico e o efeito do tratamento.</p></div>
+      <div class="exame rv"><div class="ic"><svg class="i"><use href="#i-holter"/></svg></div><h3>Holter 24h</h3><span class="sub">Ritmo cardíaco por 24 horas</span><p>Flagra arritmias que não aparecem num exame curto. Indicado para palpitações, desmaios e acompanhamento.</p></div>
+    </div>
+    <details class="nao rv">
+      <summary>O que não fazemos no consultório</summary>
+      <p>Cateterismo, cintilografia, ressonância cardíaca, angiotomografia, teste ergométrico, VOP e cardiologia pediátrica. Quando forem necessários, você recebe a indicação e faz no local de sua preferência.</p>
+    </details>
+  </div>
+</section>
+
+<!-- PARTICULAR -->
+<section class="particular">
+  <div class="cont">
+    <img class="rv" src="assets/congresso.webp" alt="Dr. Anderson Juliani no 81º Congresso Brasileiro de Cardiologia" width="900" height="1199" loading="lazy" style="aspect-ratio:4/3.4;object-position:50% 55%">
+    <div class="rv">
+      <span class="olho">Por que atendimento particular</span>
+      <p class="grande">Não foi para atender menos pessoas. Foi para conseguir atender <span>cada pessoa do jeito que eu acredito</span>.</p>
+      <p class="lead">Consulta com tempo, investigação com profundidade e acompanhamento de perto. É assim que o cuidado funciona de verdade. Não atendemos Unimed nem outros planos de saúde.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="claro sobre" id="sobre">
+  <div class="cont">
+    <div class="mosaico rv">
+      <figure class="a"><img src="assets/dr-anderson.webp" alt="Retrato do Dr. Anderson Juliani" loading="lazy" style="object-position:50% 20%"></figure>
+      <figure class="b"><img src="assets/congresso-2.webp" alt="Dr. Anderson com colegas no Congresso Brasileiro de Cardiologia" loading="lazy"><figcaption>CBC 2026, Rio de Janeiro</figcaption></figure>
+      <figure class="c"><img src="assets/pai.webp" alt="Dr. Anderson com o filho no colo diante do mar" loading="lazy" style="object-position:60% 40%"><figcaption>Pai de primeira viagem</figcaption></figure>
+    </div>
+    <div class="rv">
+      <span class="olho">Sobre o médico</span>
+      <h2>Dr. Anderson <em>Juliani</em></h2>
+      <p>Cardiologista com atuação em cardiologia clínica e do esporte, em Balneário Camboriú. Meu trabalho é organizar a sua saúde: identificar riscos, ajustar o cuidado e acompanhar sua evolução com clareza.</p>
+      <p>Decisão baseada em evidência, explicada em linguagem simples. Por isso sigo me atualizando, como no Congresso Brasileiro de Cardiologia, e por isso falo de cardiologia aplicada à vida real no Instagram.</p>
+      <p>Fora do consultório, treino, corro e aprendo todo dia a ser pai. Cuidar da saúde, pra mim, é sobre estar presente por muitos anos.</p>
+      <div class="cred"><span>CRM/SC 23.173</span><span>RQE 27.868 · Cardiologia</span><span>Cardiologia do Esporte</span><span>Presencial e online</span></div>
+      <a class="btn btn-linha" href="https://www.instagram.com/dr.anderson_juliani/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>@dr.anderson_juliani</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDOS -->
+<section class="conteudos" id="conteudos">
+  <div class="cont">
+    <div class="topo-c rv">
+      <div class="cab" style="margin:0">
+        <span class="olho">Cardiologia aplicada à vida real</span>
+        <h2>Aprenda antes <em>do susto</em></h2>
+        <p class="lead">Mais de 360 publicações no Instagram para você entender seu coração sem termos difíceis.</p>
+      </div>
+      <a class="btn btn-linha" href="https://www.instagram.com/dr.anderson_juliani/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg>Seguir no Instagram</a>
+    </div>
+    <div class="trilho" id="trilho"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="claro faq" id="duvidas">
+  <div class="cont">
+    <div class="rv">
+      <span class="olho">Dúvidas frequentes</span>
+      <h2>Antes de <em>agendar</em></h2>
+      <p class="lead" style="margin-top:14px">Não achou sua dúvida? Mande uma mensagem, a resposta é rápida em horário comercial.</p>
+    </div>
+    <div class="rv">
+      <details><summary>A consulta é particular? Atende convênio?</summary><p>O atendimento é exclusivamente particular. Não atendemos Unimed nem outros planos de saúde. Os valores são informados pelo WhatsApp.</p></details>
+      <details><summary>Preciso levar exames?</summary><p>Se tiver, leve os exames anteriores, a lista dos remédios que usa e, se medir em casa, as anotações da pressão. Se não tiver nenhum, tudo bem: os exames necessários são definidos na consulta.</p></details>
+      <details><summary>Tem atendimento online?</summary><p>Sim. A consulta pode ser presencial em Balneário Camboriú ou online, e os retornos também podem ser feitos a distância quando fizer sentido para o seu caso.</p></details>
+      <details><summary>Quanto tempo dura a consulta?</summary><p>O tempo necessário para entender o seu caso, responder suas dúvidas e montar o plano. Não trabalhamos com consulta apressada.</p></details>
+      <details><summary>Quando devo procurar um cardiologista?</summary><p>Com pressão alta, colesterol alto, diabetes, excesso de peso, histórico familiar de doença do coração, sintomas como dor no peito, falta de ar ou palpitação, antes de começar a treinar forte, ou para check-up a partir dos 40 anos (antes, se houver fatores de risco).</p></details>
+      <details><summary>Sentindo dor no peito agora?</summary><p>Não espere a consulta. Procure o pronto-socorro mais próximo ou ligue 192 (SAMU).</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="cont">
+    <div class="rv">
+      <span class="olho">Agende sua consulta</span>
+      <h2>Pronto para cuidar do seu coração <em>com clareza</em>?</h2>
+      <p class="lead">Fale direto pelo WhatsApp ou deixe seus dados no formulário. A mensagem já chega pronta para a equipe.</p>
+      <ul class="dados">
+        <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Consultório</b><a href="https://maps.google.com/?q=R.+Arthur+Max+Doose,+153+-+Pioneiros,+Balneário+Camboriú+-+SC" target="_blank" rel="noopener">R. Arthur Max Doose, 153, Pioneiros<br>Balneário Camboriú, SC · 88331-085</a></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-zap"/></svg></span><div><b>WhatsApp</b><a data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener">(47) 99136-7710</a></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-relogio"/></svg></span><div><b>Horário</b><span>Segunda a sexta, das 8h às 17h30</span></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-video"/></svg></span><div><b>Online</b><span>Consulta e retorno a distância quando indicado</span></div></li>
+      </ul>
+      <div class="mapa"><iframe title="Mapa do consultório" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Arthur+Max+Doose,+153+-+Pioneiros,+Balne%C3%A1rio+Cambori%C3%BA+-+SC&output=embed"></iframe></div>
+    </div>
+    <form class="form rv" id="form">
+      <h3>Envie seus dados</h3>
+      <p>Preencha e o WhatsApp abre com a mensagem pronta.</p>
+      <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="f-motivo">Motivo da consulta</label>
+        <select id="f-motivo" name="motivo" required>
+          <option value="">Selecione</option>
+          <option>Prevenção e check-up do coração</option>
+          <option>Pressão alta</option>
+          <option>Colesterol alto</option>
+          <option>Avaliação para treinar ou esporte</option>
+          <option>Acompanhamento após infarto ou stent</option>
+          <option>Palpitação ou arritmia</option>
+          <option>Exame (ECG, MAPA ou Holter)</option>
+          <option>Outro motivo</option>
+        </select></div>
+      <div class="campo"><label for="f-modo">Prefiro consulta</label>
+        <select id="f-modo" name="modo"><option>Presencial em Balneário Camboriú</option><option>Online</option><option>Tanto faz</option></select></div>
+      <div class="campo"><label for="f-obs">Quer contar algo? (opcional)</label><textarea id="f-obs" name="obs"></textarea></div>
+      <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
+      <small>Nada é guardado neste site. Os dados vão só na mensagem do WhatsApp. <a href="privacidade.html">Privacidade</a></small>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cont">
+    <div class="linha1">
+      <div>
+        <img src="assets/logo.png" alt="Dr. Anderson Juliani · Cardiologista" width="738" height="98" loading="lazy">
+        <div>CRM/SC 23.173 · RQE 27.868 · Cardiologia</div>
+        <div>R. Arthur Max Doose, 153, Pioneiros, Balneário Camboriú, SC</div>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#por-onde">Para quem é</a><a href="#esporte">Esporte</a><a href="#consulta">Consulta</a><a href="#exames">Exames</a><a href="#sobre">Sobre</a><a href="privacidade.html">Privacidade</a><a href="https://www.instagram.com/dr.anderson_juliani/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <p class="aviso">Responsável técnico: Dr. Anderson Juliani, CRM/SC 23.173, RQE 27.868. As informações deste site são educativas e não substituem uma consulta médica. Atendimento particular. Em caso de dor no peito ou emergência, ligue 192. © 2026 Dr. Anderson Juliani.</p>
+    <div class="dev-franzano"><a href="https://franzano.com.br/?utm_source=site-dr-anderson-juliani&amp;utm_medium=rodape&amp;utm_campaign=desenvolvido-por" target="_blank" rel="noopener">Desenvolvido por <img src="assets/franzano.png" alt="Franzano" width="58" height="20"></a></div>
+  </div>
+</footer>
+
+<a class="flutua" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+<script>
+(function(){
+  var ZAP='5547991367710';
+  function link(msg){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg)}
+  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=link(a.dataset.zap)});
+
+  // menu
+  var bt=document.getElementById('menu-bt'),menu=document.getElementById('menu');
+  bt.addEventListener('click',function(){var ab=menu.classList.toggle('aberto');bt.setAttribute('aria-expanded',ab)});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');bt.setAttribute('aria-expanded',false)})});
+
+  // abas
+  var abas=[].slice.call(document.querySelectorAll('.aba'));
+  function abrir(t){abas.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(on)p.classList.add('ok')})}
+  abas.forEach(function(t,i){
+    t.addEventListener('click',function(){abrir(t)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=abas[(i+d+abas.length)%abas.length];abrir(n);n.focus()});
+  });
+
+  // conteúdos do Instagram
+  var reels=[
+    ['DNY1OKJB9GK','Pressão alta não é só problema de sedentário','Hipertensão'],
+    ['DWIBZ1wiR3z','Avaliação pré-participação antes de começar a treinar','Esporte'],
+    ['DNgqm0Iy74V','Treinar demais faz mal?','Esporte'],
+    ['DQWcclgkahG','Pode voltar a treinar depois de um infarto?','Infarto'],
+    ['DUS_qPfgHyG','Posso parar de tomar a estatina?','Colesterol'],
+    ['DP67dOqDIxg','Anabolizante altera o seu colesterol?','Esporte'],
+    ['DX_xVnQR_UC','O que é coração de atleta?','Esporte'],
+    ['DVyOP-QjP7B','A dieta que reduz infarto','Prevenção'],
+    ['DaiAYcDR7VC','Café aumenta a pressão arterial?','Hipertensão'],
+    ['DMGp5y0y4F5','Entenda o que é o VO₂','Esporte']
+  ];
+  var tr=document.getElementById('trilho');
+  tr.innerHTML=reels.map(function(r){return '<a class="reel" href="https://www.instagram.com/reel/'+r[0]+'/" target="_blank" rel="noopener"><div class="capa"><img src="assets/reel-'+r[0]+'.webp" alt="" loading="lazy" width="420" height="746"><span class="play"><svg><use href="#i-play"/></svg></span></div><small>'+r[2]+'</small><b>'+r[1]+'</b></a>'}).join('');
+
+  // formulário vira mensagem de WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var msg='Olá, Dr. Anderson! Vim pelo site.\n\nNome: '+f.nome.value.trim()+'\nMotivo: '+f.motivo.value+'\nConsulta: '+f.modo.value;
+    if(f.obs.value.trim())msg+='\nObservação: '+f.obs.value.trim();
+    window.open(link(msg),'_blank','noopener');
+  });
+
+  // revelar ao rolar
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('ok');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('ok')});
+})();
+</script>
+</body>
+</html>
