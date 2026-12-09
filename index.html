@@ -262,6 +262,12 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .campo textarea{min-height:84px;resize:vertical}
 .form .btn{width:100%;margin-top:6px}
 .form small{display:block;font-size:13px;margin-top:12px}
+.erro{color:var(--bordo);font-size:14px;font-weight:600;margin-top:10px}
+.form .btn[disabled]{opacity:.7;cursor:wait}
+.modal{margin:auto;border:0;padding:0;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:transparent}
+.modal::backdrop{background:rgba(27,34,41,.65)}
+.modal .form{position:relative}
+.modal .fechar{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:var(--grafite);cursor:pointer}
 .mapa{margin-top:26px;height:220px;background:var(--bordo-escuro)}
 .mapa iframe{width:100%;height:100%;border:0}
 @media (max-width:860px){.contato .cont{grid-template-columns:1fr}}
@@ -320,7 +326,7 @@ footer nav a:hover{color:var(--gelo)}
       <a href="#conteudos">Conteúdos</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-ouro" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener">Agendar consulta</a>
+    <a class="btn btn-ouro" data-agendar="" href="#agendar">Agendar consulta</a>
     <button class="menu-bt" id="menu-bt" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
@@ -335,7 +341,7 @@ footer nav a:hover{color:var(--gelo)}
       <h1>Cuido do seu coração para você <em>viver mais</em> e <em>treinar sem medo</em>.</h1>
       <p class="lead">Cardiologia clínica e do esporte com consulta sem pressa, explicação clara e um plano que você entende. Para quem quer prevenir, controlar a pressão e o colesterol, ou treinar com segurança.</p>
       <div class="acoes">
-        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-zap" data-agendar="" href="#agendar"><svg><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
         <a class="btn btn-linha" href="#por-onde">Qual avaliação é a minha?</a>
       </div>
       <p class="obs">Atendimento particular, presencial e online. Não atendemos convênio.</p>
@@ -398,7 +404,7 @@ footer nav a:hover{color:var(--gelo)}
           <div class="alerta"><h4>Merece atenção</h4><ul><li>Histórico familiar de infarto, AVC ou morte súbita</li><li>Mais de 40 anos sem check-up do coração</li><li>Sedentarismo, excesso de peso ou diabetes</li><li>Tabagismo, hoje ou no passado</li></ul></div>
           <div class="faz"><h4>Na consulta</h4><ul><li>Cálculo do seu risco cardiovascular</li><li>Exames escolhidos para o seu perfil</li><li>Plano de prevenção individual</li><li>Metas claras de pressão, colesterol e hábitos</li></ul></div>
         </div>
-        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero fazer uma avaliação de prevenção do coração." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero minha avaliação</a>
+        <a class="btn btn-zap" data-agendar="Prevenção e check-up do coração" href="#agendar"><svg><use href="#i-zap"/></svg>Quero minha avaliação</a>
       </div>
       <div class="lado"><img src="assets/prevencao-consulta.webp" alt="" loading="lazy" style="object-position:50% 35%"><p class="frase">"Meu foco é reconhecer o risco enquanto ainda há tempo de agir."</p></div>
     </div>
@@ -411,7 +417,7 @@ footer nav a:hover{color:var(--gelo)}
           <div class="alerta"><h4>Merece atenção</h4><ul><li>Medidas repetidas perto de 13 por 9 ou acima</li><li>LDL alto, mesmo sem sintoma nenhum</li><li>Vontade de parar o remédio por conta própria</li><li>Dor de cabeça, cansaço ou falta de ar sem explicação</li></ul></div>
           <div class="faz"><h4>Na consulta</h4><ul><li>Confirmação do diagnóstico (MAPA quando indicado)</li><li>Busca de lesão em coração, rins e vasos</li><li>Ajuste de remédio, dieta e atividade física</li><li>Acompanhamento até a meta ser atingida</li></ul></div>
         </div>
-        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Tenho pressão ou colesterol alto e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero controlar com estratégia</a>
+        <a class="btn btn-zap" data-agendar="Pressão alta ou colesterol alto" href="#agendar"><svg><use href="#i-zap"/></svg>Quero controlar com estratégia</a>
       </div>
       <div class="lado"><img src="assets/aferindo-pressao.webp" alt="" loading="lazy" style="object-position:50% 40%"><p class="frase">"Se 13 por 9 já virou algo normal na sua rotina, pare de normalizar."</p></div>
     </div>
@@ -424,7 +430,7 @@ footer nav a:hover{color:var(--gelo)}
           <div class="alerta"><h4>Merece atenção</h4><ul><li>Dor no peito, palpitação ou tontura no treino</li><li>Falta de ar desproporcional ao esforço</li><li>Morte súbita na família</li><li>Uso de anabolizantes, agora ou no passado</li></ul></div>
           <div class="faz"><h4>Na consulta</h4><ul><li>Avaliação pré-participação esportiva</li><li>Diferenciar coração de atleta de doença</li><li>Orientação de intensidade, zonas e VO₂</li><li>Liberação e acompanhamento do treino</li></ul></div>
         </div>
-        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Pratico esporte e quero uma avaliação cardiológica para treinar com segurança." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero treinar com segurança</a>
+        <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Quero treinar com segurança</a>
       </div>
       <div class="lado"><img src="assets/esporte-alongamento.webp" alt="" loading="lazy" style="object-position:50% 25%"><p class="frase">"Treinar forte é importante. Treinar com segurança é essencial."</p></div>
     </div>
@@ -437,7 +443,7 @@ footer nav a:hover{color:var(--gelo)}
           <div class="alerta"><h4>Merece atenção</h4><ul><li>Infarto, stent, cateterismo ou ponte de safena</li><li>Dúvida se pode parar a estatina</li><li>Medo de voltar a treinar</li><li>Sintomas novos aos esforços</li></ul></div>
           <div class="faz"><h4>Na consulta</h4><ul><li>Revisão completa dos remédios e das metas</li><li>Prevenção de um novo evento</li><li>Plano de retorno gradual à atividade física</li><li>Seguimento próximo, presencial ou online</li></ul></div>
         </div>
-        <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site. Já tive infarto ou uso stent e quero agendar um acompanhamento." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Quero ser acompanhado</a>
+        <a class="btn btn-zap" data-agendar="Acompanhamento após infarto ou stent" href="#agendar"><svg><use href="#i-zap"/></svg>Quero ser acompanhado</a>
       </div>
       <div class="lado"><img src="assets/acolhimento-paciente.webp" alt="" loading="lazy" style="object-position:60% 25%"><p class="frase">"Voltar a treinar não é sobre coragem. É sobre fazer isso com segurança, no tempo certo."</p></div>
     </div>
@@ -462,7 +468,7 @@ footer nav a:hover{color:var(--gelo)}
         <div><b>Anabolizantes</b><span>Sobem o LDL e derrubam o HDL. Exigem acompanhamento de perto.</span></div>
       </div>
       <p class="citacao">Se até atletas de elite podem ter doença cardíaca silenciosa, a pergunta é simples: como está o seu coração?</p>
-      <a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma avaliação de cardiologia do esporte." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar avaliação esportiva</a>
+      <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Agendar avaliação esportiva</a>
     </div>
   </div>
 </section>
@@ -585,33 +591,31 @@ footer nav a:hover{color:var(--gelo)}
       <p class="lead">Fale direto pelo WhatsApp ou deixe seus dados no formulário. A mensagem já chega pronta para a equipe.</p>
       <ul class="dados">
         <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Consultório</b><a href="https://maps.google.com/?q=R.+Arthur+Max+Doose,+153+-+Pioneiros,+Balneário+Camboriú+-+SC" target="_blank" rel="noopener">R. Arthur Max Doose, 153, Pioneiros<br>Balneário Camboriú, SC · 88331-085</a></div></li>
-        <li><span class="ic"><svg class="i"><use href="#i-zap"/></svg></span><div><b>WhatsApp</b><a data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener">(47) 99136-7710</a></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-zap"/></svg></span><div><b>WhatsApp</b><a data-agendar="" href="#agendar">(47) 99136-7710</a></div></li>
         <li><span class="ic"><svg class="i"><use href="#i-relogio"/></svg></span><div><b>Horário</b><span>Segunda a sexta, das 8h às 17h30</span></div></li>
         <li><span class="ic"><svg class="i"><use href="#i-video"/></svg></span><div><b>Online</b><span>Consulta e retorno a distância quando indicado</span></div></li>
       </ul>
       <div class="mapa"><iframe title="Mapa do consultório" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Arthur+Max+Doose,+153+-+Pioneiros,+Balne%C3%A1rio+Cambori%C3%BA+-+SC&output=embed"></iframe></div>
     </div>
-    <form class="form rv" id="form">
-      <h3>Envie seus dados</h3>
-      <p>Preencha e o WhatsApp abre com a mensagem pronta.</p>
+    <form class="form rv form-agendar" id="form" data-origem="contato" novalidate>
+      <h3>Agende sua consulta</h3>
+      <p>Preencha em 20 segundos e continue pelo WhatsApp.</p>
       <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="f-tel">Seu WhatsApp</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
       <div class="campo"><label for="f-motivo">Motivo da consulta</label>
         <select id="f-motivo" name="motivo" required>
           <option value="">Selecione</option>
           <option>Prevenção e check-up do coração</option>
-          <option>Pressão alta</option>
-          <option>Colesterol alto</option>
+          <option>Pressão alta ou colesterol alto</option>
           <option>Avaliação para treinar ou esporte</option>
           <option>Acompanhamento após infarto ou stent</option>
           <option>Palpitação ou arritmia</option>
           <option>Exame (ECG, MAPA ou Holter)</option>
           <option>Outro motivo</option>
         </select></div>
-      <div class="campo"><label for="f-modo">Prefiro consulta</label>
-        <select id="f-modo" name="modo"><option>Presencial em Balneário Camboriú</option><option>Online</option><option>Tanto faz</option></select></div>
-      <div class="campo"><label for="f-obs">Quer contar algo? (opcional)</label><textarea id="f-obs" name="obs"></textarea></div>
-      <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
-      <small>Nada é guardado neste site. Os dados vão só na mensagem do WhatsApp. <a href="privacidade.html">Privacidade</a></small>
+      <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar e abrir o WhatsApp</button>
+      <p class="erro" role="alert" hidden></p>
+      <small>Seus dados vão para a equipe do consultório só para agendar a consulta. <a href="privacidade.html">Privacidade</a></small>
     </form>
   </div>
 </section>
@@ -634,13 +638,54 @@ footer nav a:hover{color:var(--gelo)}
   </div>
 </footer>
 
-<div class="barra"><a class="btn btn-zap" data-zap="Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta." href="https://wa.me/5547991367710" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar consulta</a></div>
+<dialog id="agendar" class="modal" aria-labelledby="m-titulo">
+  <form class="form form-agendar" data-origem="botao" novalidate>
+    <button class="fechar" type="button" aria-label="Fechar">&times;</button>
+    <h3 id="m-titulo">Agende sua consulta</h3>
+    <p>Preencha em 20 segundos e continue pelo WhatsApp.</p>
+    <div class="campo"><label for="m-nome">Seu nome</label><input id="m-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="m-tel">Seu WhatsApp</label><input id="m-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
+      <div class="campo"><label for="m-motivo">Motivo da consulta</label>
+        <select id="m-motivo" name="motivo" required>
+          <option value="">Selecione</option>
+          <option>Prevenção e check-up do coração</option>
+          <option>Pressão alta ou colesterol alto</option>
+          <option>Avaliação para treinar ou esporte</option>
+          <option>Acompanhamento após infarto ou stent</option>
+          <option>Palpitação ou arritmia</option>
+          <option>Exame (ECG, MAPA ou Holter)</option>
+          <option>Outro motivo</option>
+        </select></div>
+      <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar e abrir o WhatsApp</button>
+      <p class="erro" role="alert" hidden></p>
+      <small>Seus dados vão para a equipe do consultório só para agendar a consulta. <a href="privacidade.html">Privacidade</a></small>
+  </form>
+</dialog>
+
+<div class="barra"><a class="btn btn-zap" data-agendar="" href="#agendar"><svg><use href="#i-zap"/></svg>Agendar consulta</a></div>
 
 <script>
 (function(){
   var ZAP='5547991367710';
+  // Endereço do sistema que recebe os agendamentos (POST em JSON). Vazio = só abre o WhatsApp.
+  var ENDPOINT='';
   function link(msg){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg)}
-  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=link(a.dataset.zap)});
+
+  // todos os botões de agendar abrem o formulário
+  var modal=document.getElementById('agendar'),origem='botao';
+  document.querySelectorAll('[data-agendar]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var f=modal.querySelector('form');
+      if(!modal.showModal){return}
+      e.preventDefault();
+      if(a.dataset.agendar)f.motivo.value=a.dataset.agendar;
+      var c=a.closest('section,header,.barra');origem=!c?'botao':c.id||(c.matches('.barra')?'barra-celular':c.tagName==='HEADER'?'topo':c.className.split(' ').pop());
+      modal.showModal();
+      setTimeout(function(){f.nome.focus()},50);
+    });
+  });
+  modal.querySelector('.fechar').addEventListener('click',function(){modal.close()});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.close()});
 
   // menu
   var bt=document.getElementById('menu-bt'),menu=document.getElementById('menu');
@@ -671,12 +716,40 @@ footer nav a:hover{color:var(--gelo)}
   var tr=document.getElementById('trilho');
   tr.innerHTML=reels.map(function(r){return '<a class="reel" href="https://www.instagram.com/reel/'+r[0]+'/" target="_blank" rel="noopener"><div class="capa"><img src="assets/reel-'+r[0]+'.webp" alt="" loading="lazy" width="420" height="746"><span class="play"><svg><use href="#i-play"/></svg></span></div><small>'+r[2]+'</small><b>'+r[1]+'</b></a>'}).join('');
 
-  // formulário vira mensagem de WhatsApp
-  document.getElementById('form').addEventListener('submit',function(e){
-    e.preventDefault();var f=e.target;
-    var msg='Olá, Dr. Anderson! Vim pelo site.\n\nNome: '+f.nome.value.trim()+'\nMotivo: '+f.motivo.value+'\nConsulta: '+f.modo.value;
-    if(f.obs.value.trim())msg+='\nObservação: '+f.obs.value.trim();
-    window.open(link(msg),'_blank','noopener');
+  // formulário: envia os dados para o sistema e segue para o WhatsApp
+  function mascara(v){
+    var d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+    if(d.length<3)return d.length?'('+d:'';
+    if(d.length<7)return '('+d.slice(0,2)+') '+d.slice(2);
+    if(d.length<11)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
+    return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+  }
+  var utm={};
+  new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|gclid|fbclid)/.test(k))utm[k]=v});
+
+  document.querySelectorAll('.form-agendar').forEach(function(f){
+    var erro=f.querySelector('.erro'),bt=f.querySelector('button[type=submit]');
+    f.telefone.addEventListener('input',function(){f.telefone.value=mascara(f.telefone.value)});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nome=f.nome.value.trim(),tel=f.telefone.value.replace(/\D/g,''),motivo=f.motivo.value,msgErro='';
+      if(nome.length<2)msgErro='Escreva seu nome.';
+      else if(tel.length<10)msgErro='Confira o seu WhatsApp com DDD.';
+      else if(!motivo)msgErro='Escolha o motivo da consulta.';
+      if(msgErro){erro.textContent=msgErro;erro.hidden=false;return}
+      erro.hidden=true;bt.disabled=true;
+
+      var dados={nome:nome,telefone:'+55'+tel,motivo:motivo,
+        origem:f.dataset.origem==='contato'?'formulario-contato':origem,
+        pagina:location.href,enviado_em:new Date().toISOString(),utm:utm};
+      var zap=link('Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta.\n\nNome: '+nome+'\nMotivo: '+motivo);
+      var foi=false;function seguir(){if(foi)return;foi=true;location.href=zap}
+
+      if(!ENDPOINT){seguir();return}
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true})
+        .catch(function(){}).then(seguir);
+      setTimeout(seguir,4000);
+    });
   });
 
   // revelar ao rolar
