@@ -156,7 +156,7 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .painel .lado{position:relative;background:var(--bordo-escuro);min-height:320px}
 .painel .lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .painel .lado .frase{position:absolute;inset:auto 0 0 0;padding:20px 22px;background:var(--bordo);color:var(--gelo);font:italic 400 20px/1.3 var(--serif)}
-@media (max-width:860px){.painel{grid-template-columns:1fr}.painel .lado{min-height:280px;order:-1}.duas{grid-template-columns:1fr}
+@media (max-width:860px){.painel{grid-template-columns:minmax(0,1fr)}.painel .btn{white-space:normal;max-width:100%;text-align:center}.painel .lado{min-height:280px;order:-1}.duas{grid-template-columns:minmax(0,1fr)}
   .abas{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 16px;padding:0 20px 4px;scrollbar-width:none}.aba{white-space:nowrap;flex:none}}
 
 /* esporte */
@@ -262,6 +262,29 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .campo textarea{min-height:84px;resize:vertical}
 .form .btn{width:100%;margin-top:6px}
 .form small{display:block;font-size:13px;margin-top:12px}
+.acomp{background:var(--bordo-profundo);color:var(--gelo)}
+.acomp-topo{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+.acomp figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.acomp figcaption{background:var(--bordo);color:var(--gelo);font:italic 400 23px/1.3 var(--serif);padding:20px 22px}
+.acomp h2{color:var(--gelo);margin:0 0 16px}
+.acomp .olho,.acomp em{color:var(--rosado)}
+.acomp .lead{color:rgba(246,241,236,.85)}
+.acomp .tem{list-style:none;margin:24px 0 30px}
+.acomp .tem li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(241,217,213,.22);font-size:16px}
+.acomp .tem li:first-child{border-top:1px solid rgba(241,217,213,.22)}
+.acomp .tem svg{color:var(--rosado);flex:none;margin-top:2px}
+.acomp .tem b{color:var(--gelo)}
+.acomp .btn-ouro{background:var(--gelo);color:var(--bordo)}
+.acomp .btn-ouro:hover{background:var(--rosado)}
+.acomp .como{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:clamp(44px,6vw,72px)}
+.acomp .como div{background:var(--bordo-escuro);padding:28px 24px}
+.acomp .como span{font:400 46px/1 var(--serif);color:var(--rosado);display:block;margin-bottom:12px}
+.acomp .como h3{font:600 19px/1.35 var(--sans);color:var(--gelo);margin-bottom:6px}
+.acomp .como p{font-size:15.5px;color:rgba(246,241,236,.82)}
+.acomp .para{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15px;color:rgba(246,241,236,.85)}
+.acomp .para b{width:100%;color:var(--rosado);font-weight:600}
+.acomp .para span::before{content:"— ";color:var(--rosado)}
+@media (max-width:860px){.acomp-topo,.acomp .como{grid-template-columns:1fr}.acomp figure img{aspect-ratio:5/4}.acomp .para{flex-direction:column}}
 .erro{color:var(--bordo);font-size:14px;font-weight:600;margin-top:10px}
 .form .btn[disabled]{opacity:.7;cursor:wait}
 .modal{margin:auto;border:0;padding:0;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:transparent}
@@ -322,6 +345,7 @@ footer nav a:hover{color:var(--gelo)}
       <a href="#por-onde">Para quem é</a>
       <a href="#esporte">Cardiologia do esporte</a>
       <a href="#consulta">A consulta</a>
+      <a href="#acompanhamento">Acompanhamento</a>
       <a href="#sobre">Sobre</a>
       <a href="#conteudos">Conteúdos</a>
       <a href="#contato">Contato</a>
@@ -432,7 +456,7 @@ footer nav a:hover{color:var(--gelo)}
         </div>
         <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Quero treinar com segurança</a>
       </div>
-      <div class="lado"><img src="assets/esporte-alongamento.webp" alt="" loading="lazy" style="object-position:50% 25%"><p class="frase">"Treinar forte é importante. Treinar com segurança é essencial."</p></div>
+      <div class="lado"><img src="assets/esporte-consultorio.webp" alt="" loading="lazy" style="object-position:50% 30%"><p class="frase">"Treinar forte é importante. Treinar com segurança é essencial."</p></div>
     </div>
 
     <div class="painel" role="tabpanel" id="p-infarto" aria-labelledby="t-infarto" hidden>
@@ -485,13 +509,50 @@ footer nav a:hover{color:var(--gelo)}
       <div class="passo rv"><h3>Escuta</h3><p>Sua história, seus sintomas, sua rotina, seus treinos e o histórico da sua família. Sem pressa.</p></div>
       <div class="passo rv"><h3>Investigação</h3><p>Exame físico, revisão dos exames que você já tem e o que mais for preciso, só o que fizer sentido.</p></div>
       <div class="passo rv"><h3>Plano</h3><p>Você sai sabendo o que tratar, o que prevenir e o que fazer a partir de agora, com as opções explicadas.</p></div>
-      <div class="passo rv"><h3>Acompanhamento</h3><p>Retornos presenciais ou online para ajustar o caminho e acompanhar sua evolução.</p></div>
+      <div class="passo rv"><h3>Acompanhamento</h3><p>Retornos presenciais ou online e, se fizer sentido, o <a href="#acompanhamento">plano de acompanhamento</a> para seguir perto de você.</p></div>
     </div>
     <div class="levar rv">
       <b>Leve para a consulta</b>
       <span><svg class="i"><use href="#i-doc"/></svg>Exames anteriores</span>
       <span><svg class="i"><use href="#i-remedio"/></svg>Lista dos remédios em uso</span>
       <span><svg class="i"><use href="#i-pressao"/></svg>Medidas de pressão feitas em casa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACOMPANHAMENTO -->
+<section class="acomp" id="acompanhamento">
+  <div class="cont">
+    <div class="acomp-topo">
+      <figure class="rv">
+        <img src="assets/acompanhamento.webp" alt="Dr. Anderson Juliani sentado à mesa do consultório, sorrindo" width="900" height="1350" loading="lazy">
+        <figcaption>"Quero ser o médico que conhece a sua história."</figcaption>
+      </figure>
+      <div class="rv">
+        <span class="olho">Plano de acompanhamento</span>
+        <h2>Um cardiologista para <em>a sua vida</em>, não só para uma consulta</h2>
+        <p class="lead">Pressão, colesterol, peso, sono e treino mudam ao longo dos meses. No acompanhamento, você tem um cardiologista por perto, que já conhece o seu histórico e ajusta o cuidado na hora certa.</p>
+        <ul class="tem">
+          <li><svg class="i"><use href="#i-zap"/></svg><span><b>Contato pelo WhatsApp</b> para tirar dúvidas e mandar medidas e exames entre as consultas.</span></li>
+          <li><svg class="i"><use href="#i-pulso"/></svg><span><b>Ajustes no tempo certo</b> de remédios, exames e hábitos, sem esperar meses pelo próximo retorno.</span></li>
+          <li><svg class="i"><use href="#i-doc"/></svg><span><b>Seu histórico em um só lugar</b>, com metas claras de pressão, colesterol e estilo de vida.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Retornos presenciais ou online</b> para revisar a evolução e o plano.</span></li>
+        </ul>
+        <a class="btn btn-ouro" data-agendar="Plano de acompanhamento" href="#agendar">Quero ser acompanhado</a>
+      </div>
+    </div>
+    <div class="como rv">
+      <div><span>1</span><h3>Consulta completa</h3><p>Tudo começa na consulta cardiológica, que define o seu ponto de partida e os seus riscos.</p></div>
+      <div><span>2</span><h3>Fase mais próxima</h3><p>Nos primeiros meses, contato frequente para ajustar tratamento, exames e hábitos.</p></div>
+      <div><span>3</span><h3>Seguimento contínuo</h3><p>Depois, o acompanhamento segue no seu ritmo, com o médico que já conhece você.</p></div>
+    </div>
+    <div class="para rv">
+      <b>Para quem é</b>
+      <span>Quem precisa controlar a pressão ou o colesterol</span>
+      <span>Quem quer emagrecer com segurança para o coração</span>
+      <span>Quem quer mudar o estilo de vida e não sabe por onde começar</span>
+      <span>Quem treina e quer evoluir com segurança</span>
+      <span>Quem quer um médico de confiança para as dúvidas do dia a dia</span>
     </div>
   </div>
 </section>
@@ -572,6 +633,8 @@ footer nav a:hover{color:var(--gelo)}
       <p class="lead" style="margin-top:14px">Não achou sua dúvida? Mande uma mensagem, a resposta é rápida em horário comercial.</p>
     </div>
     <div class="rv">
+      <details><summary>Como funciona o plano de acompanhamento?</summary><p>Ele começa depois da consulta, quando faz sentido para o seu caso. Você passa a ter contato pelo WhatsApp entre as consultas, retornos para revisar a evolução e ajustes de remédios, exames e hábitos no tempo certo. Os valores e as condições são explicados pela equipe no WhatsApp.</p></details>
+      <details><summary>Preciso entrar no acompanhamento para fazer a consulta?</summary><p>Não. A consulta é independente. O acompanhamento é uma opção para quem quer seguir com o cuidado de perto depois da avaliação.</p></details>
       <details><summary>A consulta é particular? Atende convênio?</summary><p>O atendimento é exclusivamente particular. Não atendemos Unimed nem outros planos de saúde. Os valores são informados pelo WhatsApp.</p></details>
       <details><summary>Preciso levar exames?</summary><p>Se tiver, leve os exames anteriores, a lista dos remédios que usa e, se medir em casa, as anotações da pressão. Se não tiver nenhum, tudo bem: os exames necessários são definidos na consulta.</p></details>
       <details><summary>Tem atendimento online?</summary><p>Sim. A consulta pode ser presencial em Balneário Camboriú ou online, e os retornos também podem ser feitos a distância quando fizer sentido para o seu caso.</p></details>
@@ -609,6 +672,7 @@ footer nav a:hover{color:var(--gelo)}
           <option>Pressão alta ou colesterol alto</option>
           <option>Avaliação para treinar ou esporte</option>
           <option>Acompanhamento após infarto ou stent</option>
+          <option>Plano de acompanhamento</option>
           <option>Palpitação ou arritmia</option>
           <option>Exame (ECG, MAPA ou Holter)</option>
           <option>Outro motivo</option>
@@ -652,6 +716,7 @@ footer nav a:hover{color:var(--gelo)}
           <option>Pressão alta ou colesterol alto</option>
           <option>Avaliação para treinar ou esporte</option>
           <option>Acompanhamento após infarto ou stent</option>
+          <option>Plano de acompanhamento</option>
           <option>Palpitação ou arritmia</option>
           <option>Exame (ECG, MAPA ou Holter)</option>
           <option>Outro motivo</option>
@@ -742,7 +807,7 @@ footer nav a:hover{color:var(--gelo)}
       var dados={nome:nome,telefone:'+55'+tel,motivo:motivo,
         origem:f.dataset.origem==='contato'?'formulario-contato':origem,
         pagina:location.href,enviado_em:new Date().toISOString(),utm:utm};
-      var zap=link('Olá, Dr. Anderson! Vim pelo site e quero agendar uma consulta.\n\nNome: '+nome+'\nMotivo: '+motivo);
+      var zap=link('Olá! Acabei de preencher o formulário no site e quero agendar uma consulta.');
       var foi=false;function seguir(){if(foi)return;foi=true;location.href=zap}
 
       if(!ENDPOINT){seguir();return}
