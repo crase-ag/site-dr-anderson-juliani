@@ -57,12 +57,20 @@
     if(d.length<11)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
     return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
   }
+  // origem da campanha: UTMs e IDs de clique, guardados por 90 dias para não perder ao navegar
   var utm={};
-  new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|gclid|fbclid)/.test(k))utm[k]=v});
+  try{var g=JSON.parse(localStorage.getItem('aj_origem')||'null');if(g&&Date.now()-g.t<7776e6)utm=g.v}catch(_){}
+  var novo={};
+  new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|gclid|gbraid|wbraid|fbclid|tema$)/.test(k))novo[k]=v.slice(0,200)});
+  if(Object.keys(novo).length){utm=novo;try{localStorage.setItem('aj_origem',JSON.stringify({t:Date.now(),v:novo}))}catch(_){}}
+  var dl=window.dataLayer=window.dataLayer||[];
+  var tipoPagina=document.body.classList.contains('lp')?'lp':'site';
 
   document.querySelectorAll('.form-agendar').forEach(function(f){
     var erro=f.querySelector('.erro'),bt=f.querySelector('button[type=submit]');
     f.telefone.addEventListener('input',function(){f.telefone.value=mascara(f.telefone.value)});
+    var iniciou=false;
+    f.addEventListener('focusin',function(){if(iniciou)return;iniciou=true;dl.push({event:'lp_form_inicio',pagina_tipo:tipoPagina,form_origem:f.dataset.origem})});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var nome=f.nome.value.trim(),tel=f.telefone.value.replace(/\D/g,''),motivo=f.motivo.value,msgErro='';
@@ -74,11 +82,14 @@
 
       var dados={nome:nome,telefone:'+55'+tel,motivo:motivo,
         origem:f.dataset.origem==='contato'?'formulario-contato':origem,
-        pagina:location.href,enviado_em:new Date().toISOString(),utm:utm};
+        pagina:location.href,pagina_tipo:tipoPagina,enviado_em:new Date().toISOString(),utm:utm,
+        event_id:'aj-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};
+      // evento de conversão sem dados pessoais nem clínicos (o motivo não vai para o pixel)
+      dl.push({event:'generate_lead',event_id:dados.event_id,pagina_tipo:tipoPagina,form_origem:dados.origem});
       var zap=link('Olá! Acabei de preencher o formulário no site e quero agendar uma consulta.');
       var foi=false;function seguir(){if(foi)return;foi=true;location.href=zap}
 
-      if(!ENDPOINT){seguir();return}
+      if(!ENDPOINT){setTimeout(seguir,400);return}
       fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true})
         .catch(function(){}).then(seguir);
       setTimeout(seguir,4000);
