@@ -280,18 +280,20 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .acomp .para span::before{content:"— ";color:var(--rosado)}
 @media (max-width:860px){.acomp-topo,.acomp .como{grid-template-columns:1fr}.acomp figure img{aspect-ratio:5/4}.acomp .para{flex-direction:column}}
 .antes{background:var(--branco);color:var(--grafite)}
-.antes-top{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,64px);align-items:end;margin-bottom:36px}
 .antes h2{margin:0 0 14px}.antes em{color:var(--bordo-escuro)}
 .frase-p{font:italic 400 clamp(22px,2.4vw,28px)/1.3 var(--serif);color:var(--bordo);border-left:3px solid var(--bordo);padding-left:20px}
-.antes-ex{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
 .antes-ex h3{font:600 17px/1.35 var(--sans);margin-bottom:14px;color:var(--grafite)}
+.antes-top{max-width:760px;margin-bottom:30px}
+.antes-ex{display:grid;gap:28px}
+.nao-ex{background:var(--bordo);color:var(--gelo);padding:clamp(22px,3vw,32px)}
+.nao-ex h3{font:400 clamp(26px,2.6vw,32px)/1.2 var(--serif);color:var(--gelo);margin-bottom:16px}
+.nao-ex ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:16px}
+.nao-ex li{font-size:16px;font-weight:500;padding-left:20px;position:relative}
+.nao-ex li::before{content:"✕";position:absolute;left:0;top:2px;color:var(--rosado);font-size:13px}
+.nao-ex p{font-size:14.5px;color:var(--rosado)}
+.sobre .frase-p{margin:6px 0 22px}
 .antes .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .antes .exame{padding:22px}.antes .exame h3{font-size:24px}
-.nao-ex{background:var(--gelo);border-top:3px solid var(--bordo);padding:24px}
-.nao-ex ul{list-style:none;columns:2;gap:16px;margin-bottom:14px}
-.nao-ex li{font-size:15px;padding:5px 0 5px 18px;position:relative;break-inside:avoid}
-.nao-ex li::before{content:"✕";position:absolute;left:0;color:var(--bordo);font-size:12px;top:7px}
-.nao-ex p{font-size:14px}
 .rapido{background:var(--grafite);color:var(--gelo)}
 .rapido .cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,72px);align-items:center}
 .rapido h2{color:var(--gelo);margin:0 0 16px}.rapido em,.rapido .olho{color:var(--rosado)}
@@ -301,8 +303,7 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .sintomas svg{color:var(--rosado);flex:none;margin-top:2px}
 .urgente{margin-top:16px;font-size:14px;color:rgba(246,241,236,.8)}.urgente b{color:var(--gelo)}
 .mosaico .b{grid-row:span 2;aspect-ratio:auto}
-@media (max-width:860px){.antes-top,.antes-ex,.rapido .cont{grid-template-columns:minmax(0,1fr)}.antes .grade{grid-template-columns:1fr}.sintomas{grid-template-columns:1fr}.nao-ex ul{columns:1}}
-.erro{color:var(--bordo);font-size:14px;font-weight:600;margin-top:10px}
+@media (max-width:860px){.rapido .cont{grid-template-columns:minmax(0,1fr)}.nao-ex ul{flex-direction:column;gap:8px}.antes .grade{grid-template-columns:1fr}.sintomas{grid-template-columns:1fr}.erro{color:var(--bordo);font-size:14px;font-weight:600;margin-top:10px}
 .form .btn[disabled]{opacity:.7;cursor:wait}
 .modal{margin:auto;border:0;padding:0;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:transparent}
 .modal::backdrop{background:rgba(27,34,41,.65)}
@@ -410,17 +411,8 @@ footer nav a:hover{color:var(--gelo)}
         <h2>Atendimento <em>particular</em>, presencial em Balneário Camboriú</h2>
         <p class="lead">Também atendemos online. <b>Não atendemos convênio</b>, nem Unimed nem outros planos de saúde. Os valores são informados pelo WhatsApp.</p>
       </div>
-      <p class="frase-p">"Não foi para atender menos pessoas. Foi para conseguir atender cada pessoa do jeito que eu acredito."</p>
     </div>
     <div class="antes-ex rv">
-      <div class="faz-ex">
-        <h3>Exames que fazemos no consultório</h3>
-        <div class="grade">
-      <div class="exame"><div class="ic"><svg class="i"><use href="#i-pulso"/></svg></div><h3>Eletrocardiograma</h3><span class="sub">ECG · cerca de 10 minutos</span><p>Registra a atividade elétrica do coração e identifica arritmias, bloqueios e outras alterações. Rápido e indolor.</p></div>
-      <div class="exame"><div class="ic"><svg class="i"><use href="#i-pressao"/></svg></div><h3>MAPA</h3><span class="sub">Pressão arterial por 24 horas</span><p>Mostra o comportamento da pressão no seu dia a dia, inclusive à noite. Confirma o diagnóstico e o efeito do tratamento.</p></div>
-      <div class="exame"><div class="ic"><svg class="i"><use href="#i-holter"/></svg></div><h3>Holter 24h</h3><span class="sub">Ritmo cardíaco por 24 horas</span><p>Flagra arritmias que não aparecem num exame curto. Indicado para palpitações, desmaios e acompanhamento.</p></div>
-    </div>
-      </div>
       <div class="nao-ex">
         <h3>O que não fazemos</h3>
         <ul>
@@ -433,6 +425,14 @@ footer nav a:hover{color:var(--gelo)}
           <li>Cardiologia pediátrica</li>
         </ul>
         <p>Quando algum desses for necessário, você recebe a indicação na consulta e faz no local de sua preferência.</p>
+      </div>
+      <div class="faz-ex">
+        <h3>Exames que fazemos no consultório</h3>
+        <div class="grade">
+      <div class="exame"><div class="ic"><svg class="i"><use href="#i-pulso"/></svg></div><h3>Eletrocardiograma</h3><span class="sub">ECG · cerca de 10 minutos</span><p>Registra a atividade elétrica do coração e identifica arritmias, bloqueios e outras alterações. Rápido e indolor.</p></div>
+      <div class="exame"><div class="ic"><svg class="i"><use href="#i-pressao"/></svg></div><h3>MAPA</h3><span class="sub">Pressão arterial por 24 horas</span><p>Mostra o comportamento da pressão no seu dia a dia, inclusive à noite. Confirma o diagnóstico e o efeito do tratamento.</p></div>
+      <div class="exame"><div class="ic"><svg class="i"><use href="#i-holter"/></svg></div><h3>Holter 24h</h3><span class="sub">Ritmo cardíaco por 24 horas</span><p>Flagra arritmias que não aparecem num exame curto. Indicado para palpitações, desmaios e acompanhamento.</p></div>
+    </div>
       </div>
     </div>
   </div>
@@ -649,6 +649,7 @@ footer nav a:hover{color:var(--gelo)}
     <div class="rv">
       <span class="olho">Sobre o médico</span>
       <h2>Dr. Anderson <em>Juliani</em></h2>
+      <p class="frase-p">"Escolher o atendimento particular não foi para atender menos pessoas. Foi para conseguir atender cada pessoa do jeito que eu acredito."</p>
       <p>Cardiologista com atuação em cardiologia clínica e do esporte, em Balneário Camboriú. Meu trabalho é organizar a sua saúde: identificar riscos, ajustar o cuidado e acompanhar sua evolução com clareza.</p>
       <p>Decisão baseada em evidência, explicada em linguagem simples. Por isso sigo me atualizando, como no Congresso Brasileiro de Cardiologia.</p>
       <div class="cred"><span>CRM/SC 23.173</span><span>RQE 27.868 · Cardiologia</span><span>Cardiologia do Esporte</span><span>Presencial e online</span></div>
