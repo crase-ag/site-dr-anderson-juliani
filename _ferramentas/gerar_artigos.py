@@ -67,6 +67,7 @@ def pecas_do_site():
 def ajustar_navegacao(h, prefixo):
     h = re.sub(r'(<a\b[^>]*?)href="#(?!agendar")([^"]*)"', lambda m: f'{m.group(1)}href="{prefixo}index.html#{m.group(2)}"', h)
     h = h.replace('href="privacidade.html"', f'href="{prefixo}privacidade.html"')
+    h = h.replace('href="blog/"', f'href="{prefixo}blog/"')
     h = h.replace('href="assets/', f'href="{prefixo}assets/').replace('src="assets/', f'src="{prefixo}assets/')
     return h
 
