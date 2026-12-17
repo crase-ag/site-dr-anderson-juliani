@@ -40,7 +40,6 @@
 .lp-sobre h2{margin:0 0 14px}
 .lp-sobre .deps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lp-sobre .dep{padding:22px}
-.lp-fim .dados a{pointer-events:none}
 .lp footer{padding:36px 0 32px}
 .lp footer .aviso{margin-top:0;padding-top:0;border-top:0}
 .lp footer a{color:var(--gelo)}
@@ -91,15 +90,10 @@
   <div class="cont">
     <div>
       <span class="olho" id="t-olho">Cardiologista em Balneário Camboriú</span>
-      <h1 id="t-h1">Consulta com cardiologista em Balneário Camboriú, sem pressa e com um plano claro</h1>
-      <p class="lead" id="t-lead">Cerca de uma hora de consulta para entender a sua história, revisar seus exames e sair sabendo o que fazer. Prevenção, pressão alta, colesterol, check-up e avaliação para quem treina.</p>
-      <ul class="pontos">
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Horário costuma sair na mesma semana</b>, conforme a agenda. Sem esperar meses.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Particular</b>, presencial em Balneário Camboriú ou online. Não atendemos convênio.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>ECG, MAPA e Holter</b> feitos no próprio consultório.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Planos de acompanhamento</b> de 6 ou 12 meses com o mesmo médico.</span></li>
-      </ul>
-      <a class="btn btn-zap" data-agendar="" data-tema-cta href="#agendar"><svg><use href="#i-zap"/></svg><span id="t-cta">Agendar consulta</span></a>
+      <h1 id="t-h1">Cuido do seu coração para você <em>viver mais</em> e <em>sem medo</em>.</h1>
+      <p class="lead" id="t-lead">Cardiologia clínica e do esporte com consulta sem pressa, explicação clara e um plano que você entende. Para quem quer prevenir ou continuar o tratamento: pressão alta, colesterol, depois de um infarto ou para treinar com segurança.</p>
+      <a class="btn btn-zap" data-agendar="" data-tema-cta href="#agendar"><svg><use href="#i-zap"/></svg><span id="t-cta">Agendar pelo WhatsApp</span></a>
+      <p class="obs">Atendimento particular, presencial e online. Não atendemos convênio.</p>
       <div class="nota-hero"><b>5,0</b><span aria-hidden="true">★★★★★</span>28 avaliações no Google</div>
     </div>
     <div class="foto-hero">
@@ -109,35 +103,44 @@
   </div>
 </section>
 
-<!-- 2. ATENDIMENTO RÁPIDO + EXAMES -->
+<!-- 2. AGENDA RÁPIDA -->
+<section class="rapido" id="rapido">
+  <div class="cont">
+    <div class="rv">
+      <span class="olho">Atendimento rápido</span>
+      <h2>A pressão subiu? O colesterol veio alterado? <em>Não espere meses</em> por uma consulta.</h2>
+      <p class="lead">Pelo plano de saúde, a espera pode passar de três meses. Aqui você costuma conseguir horário ainda nesta semana, conforme a agenda.</p>
+      <a class="btn btn-zap" data-agendar="Quero horário rápido (pressão, colesterol ou sintomas)" href="#agendar"><svg><use href="#i-zap"/></svg>Quero um horário esta semana</a>
+    </div>
+    <div class="rv">
+      <ul class="sintomas">
+        <li><svg class="i"><use href="#i-pressao"/></svg>Sua pressão começou a ficar alta</li>
+        <li><svg class="i"><use href="#i-doc"/></svg>Colesterol ou triglicerídeos alterados no exame</li>
+        <li><svg class="i"><use href="#i-pulso"/></svg>Falta de ar ao fazer esforço</li>
+        <li><svg class="i"><use href="#i-pulso"/></svg>Palpitação ou coração disparado</li>
+        <li><svg class="i"><use href="#i-pulso"/></svg>Cansaço fora do normal ou pernas inchadas</li>
+        <li><svg class="i"><use href="#i-pulso"/></svg>Tontura ou desmaio</li>
+      </ul>
+      <p class="urgente"><b>Dor no peito forte agora?</b> Não espere a consulta: procure o pronto-socorro ou ligue 192.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PARTICULAR + EXAMES -->
 <section class="antes lp-exames" id="exames">
   <div class="cont">
-    <div class="lp-rapido rv">
-      <div>
-        <span class="olho">Atendimento rápido</span>
-        <h2>A pressão subiu? O colesterol veio alterado? Não espere meses por uma consulta</h2>
-        <p class="lead">Pelo plano de saúde, a espera pode passar de três meses. Aqui você costuma conseguir horário ainda nesta semana, conforme a agenda. Atendimento <b>particular</b>, sem convênio; os valores são informados pelo WhatsApp.</p>
-        <a class="btn btn-zap" data-agendar="Pressão alta ou colesterol alto" data-origem="horario-rapido" href="#agendar"><svg><use href="#i-zap"/></svg>Quero um horário esta semana</a>
-      </div>
-      <div>
-        <ul class="sintomas">
-          <li><svg class="i"><use href="#i-pressao"/></svg>Sua pressão começou a ficar alta</li>
-          <li><svg class="i"><use href="#i-doc"/></svg>Colesterol ou triglicerídeos alterados</li>
-          <li><svg class="i"><use href="#i-pulso"/></svg>Falta de ar ao fazer esforço</li>
-          <li><svg class="i"><use href="#i-pulso"/></svg>Palpitação ou coração disparado</li>
-          <li><svg class="i"><use href="#i-pulso"/></svg>Cansaço fora do normal ou pernas inchadas</li>
-          <li><svg class="i"><use href="#i-pulso"/></svg>Tontura ou desmaio</li>
-        </ul>
-        <p class="urgente"><b>Dor no peito forte agora?</b> Não espere a consulta: procure o pronto-socorro ou ligue 192.</p>
-      </div>
+    <div class="antes-top rv">
+      <span class="olho">Antes de agendar</span>
+      <h2>Atendimento <em>particular</em>, presencial em Balneário Camboriú</h2>
+      <p class="lead">Também atendemos online. <b>Não atendemos convênio</b>, nem Unimed nem outros planos de saúde. Os valores são informados pelo WhatsApp.</p>
     </div>
     <div class="antes-ex rv">
       <div class="faz-ex">
-        <h3>Exames feitos no consultório</h3>
+        <h3>Exames que fazemos no consultório</h3>
         <div class="grade">
-          <div class="exame"><div class="ic"><svg class="i"><use href="#i-pulso"/></svg></div><h3>Eletrocardiograma</h3><span class="sub">ECG · cerca de 10 minutos</span><p>Registra a atividade elétrica do coração e identifica arritmias, bloqueios e outras alterações.</p></div>
-          <div class="exame"><div class="ic"><svg class="i"><use href="#i-pressao"/></svg></div><h3>MAPA</h3><span class="sub">Pressão arterial por 24 horas</span><p>Mostra a pressão no seu dia a dia, inclusive à noite. Confirma o diagnóstico e o efeito do tratamento.</p></div>
-          <div class="exame"><div class="ic"><svg class="i"><use href="#i-holter"/></svg></div><h3>Holter 24h</h3><span class="sub">Ritmo cardíaco por 24 horas</span><p>Flagra arritmias que não aparecem num exame curto. Indicado para palpitações e desmaios.</p></div>
+          <div class="exame"><div class="ic"><svg class="i"><use href="#i-pulso"/></svg></div><h3>Eletrocardiograma</h3><span class="sub">ECG · cerca de 10 minutos</span><p>Registra a atividade elétrica do coração e identifica arritmias, bloqueios e outras alterações. Rápido e indolor.</p></div>
+          <div class="exame"><div class="ic"><svg class="i"><use href="#i-pressao"/></svg></div><h3>MAPA</h3><span class="sub">Pressão arterial por 24 horas</span><p>Mostra o comportamento da pressão no seu dia a dia, inclusive à noite. Confirma o diagnóstico e o efeito do tratamento.</p></div>
+          <div class="exame"><div class="ic"><svg class="i"><use href="#i-holter"/></svg></div><h3>Holter 24h</h3><span class="sub">Ritmo cardíaco por 24 horas</span><p>Flagra arritmias que não aparecem num exame curto. Indicado para palpitações, desmaios e acompanhamento.</p></div>
         </div>
       </div>
       <div class="nao-ex">
@@ -155,7 +158,29 @@
   </div>
 </section>
 
-<!-- 3. ESPORTE -->
+<!-- 4. AVALIAÇÕES -->
+<section class="avaliacoes" id="avaliacoes">
+  <div class="cont">
+    <div class="aval-topo rv">
+      <div class="cab" style="margin:0">
+        <span class="olho">Quem já se consultou</span>
+        <h2>O que os pacientes dizem <em>no Google</em></h2>
+      </div>
+      <a class="nota" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x94d8c920fcf61641:0xcfca42cdc9245d9e" target="_blank" rel="noopener"><b>5,0</b><span class="estrelas" aria-hidden="true">★★★★★</span><small>28 avaliações no Google</small></a>
+    </div>
+    <div class="deps rv">
+        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explica com clareza, transmite segurança e passa muita confiança no tratamento, sempre com muita empatia. Saí com todas as dúvidas esclarecidas e com a certeza de estar muito bem acompanhado.”</blockquote><figcaption>Ivonete N. <span>· avaliação no Google</span></figcaption></figure>
+        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Fomos recebidos com muita atenção, respeito e profissionalismo. A forma calma, humana e dedicada com que ele conduziu o atendimento nos trouxe segurança e confiança.”</blockquote><figcaption>Joice M. <span>· avaliação no Google</span></figcaption></figure>
+        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Estávamos de férias e minha esposa precisava de cuidados cardíacos. Entramos em contato com o Dr. Anderson sem conhecê-lo, e ele imediatamente se ofereceu para atendê-la. O atendimento e o acompanhamento foram impecáveis.”</blockquote><figcaption>Santiago G. <span>· avaliação no Google</span></figcaption></figure>
+    </div>
+    <div class="aval-acoes rv">
+      <a class="btn btn-ouro" data-agendar="" href="#agendar">Agendar consulta</a>
+      <a class="btn btn-linha" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x94d8c920fcf61641:0xcfca42cdc9245d9e" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ESPORTE -->
 <section class="esporte" id="esporte">
   <div class="cont">
     <div class="foto rv">
@@ -163,21 +188,22 @@
       <span class="tag">Para quem treina</span>
     </div>
     <div class="rv">
-      <span class="olho">Avaliação para o esporte</span>
-      <h2>Treine sabendo como está o seu coração</h2>
-      <p class="lead">Corrida, musculação, bike, luta. O exercício faz bem ao coração quando a dose é a certa para você. O Dr. Anderson também treina e conhece essa rotina.</p>
+      <span class="olho">Para quem treina</span>
+      <h2>Performance de verdade é a que <em>dura a vida toda</em></h2>
+      <p class="lead">Corrida, musculação, bike, luta. O exercício é um dos melhores remédios para o coração, desde que a dose seja a certa para você. Eu também treino, e sei o quanto isso importa.</p>
       <div class="grade-esp">
-        <div><b>Antes de começar</b><span>Ou antes de subir de nível no treino ou numa prova.</span></div>
-        <div><b>Coração de atleta</b><span>Adaptação saudável ou algo que precisa de atenção?</span></div>
-        <div><b>Pressão alta e treino</b><span>Avaliar pressão e risco para treinar com segurança.</span></div>
-        <div><b>Anabolizantes</b><span>Alteram o colesterol e pedem acompanhamento de perto.</span></div>
+        <div><b>Pré-participação</b><span>Antes de começar ou de subir de nível no treino.</span></div>
+        <div><b>Coração de atleta</b><span>Adaptação saudável ou doença que se parece com ela?</span></div>
+        <div><b>Hipertenso pode treinar?</b><span>Pode e deve, depois de avaliar pressão e risco.</span></div>
+        <div><b>Anabolizantes</b><span>Sobem o LDL e derrubam o HDL. Exigem acompanhamento de perto.</span></div>
       </div>
-      <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Agendar avaliação para o esporte</a>
+      <p class="citacao">Se até atletas de elite podem ter doença cardíaca silenciosa, a pergunta é simples: como está o seu coração?</p>
+      <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Agendar avaliação esportiva</a>
     </div>
   </div>
 </section>
 
-<!-- 4. PLANOS DE ACOMPANHAMENTO -->
+<!-- 6. PLANOS DE ACOMPANHAMENTO -->
 <section class="acomp" id="acompanhamento">
   <div class="cont">
     <div class="acomp-topo">
@@ -187,7 +213,7 @@
       </figure>
       <div class="rv">
         <span class="olho">Planos de Cuidado em Cardiologia</span>
-        <h2>Um cuidado que vai além da consulta</h2>
+        <h2>Um cuidado que vai <em>além da consulta</em></h2>
         <p class="lead">Programas de 6 ou 12 meses que unem acompanhamento cardiológico, orientação nutricional e atividade física, para prevenir, controlar o que já foi diagnosticado e viver com mais saúde.</p>
         <ul class="tem">
           <li><svg class="i"><use href="#i-cal"/></svg><span><b>Consultas periódicas</b> com metas de saúde definidas e acompanhadas.</span></li>
@@ -195,7 +221,7 @@
           <li><svg class="i"><use href="#i-check"/></svg><span><b>Nutricionista e educação física</b> integrados ao tratamento, e bioimpedância quando indicada.</span></li>
           <li><svg class="i"><use href="#i-zap"/></svg><span><b>Canal direto</b> para dúvidas sobre o tratamento, conforme as regras do programa.</span></li>
         </ul>
-        <a class="btn btn-ouro" data-agendar="Plano de acompanhamento" href="#agendar">Quero conhecer os planos</a>
+        <div class="acoes"><a class="btn btn-ouro" href="#os-planos">Conhecer os planos</a><a class="btn btn-linha" data-agendar="Plano de acompanhamento" href="#agendar">Agendar avaliação</a></div>
       </div>
     </div>
     <div class="como rv">
@@ -203,14 +229,14 @@
       <div><span>2</span><h3>Escolha do programa</h3><p>Você recebe a indicação do plano mais adequado, de 6 ou 12 meses.</p></div>
       <div><span>3</span><h3>Acompanhamento</h3><p>Consultas, nutrição, exercício e canal direto, com o médico que já conhece você.</p></div>
     </div>
-    <div class="para planos-chips rv">
-      <b>Há um plano para cada caso. Toque no seu:</b>
+    <div class="para planos-chips rv" id="os-planos">
+      <b>Os 8 planos</b>
       <a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-hipertensao">Hipertensão arterial</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-colesterol">Colesterol e aterosclerose</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-coronaria">Doença coronariana e pós-infarto</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-insuficiencia">Insuficiência cardíaca</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-fibrilacao">Fibrilação atrial</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-obesidade">Obesidade e saúde cardiometabólica</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-esporte">Esporte e performance</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-prevencao">Prevenção e longevidade</a>
     </div>
   </div>
 </section>
 
-<!-- 5. QUEM ATENDE + AVALIAÇÕES -->
+<!-- 7. SOBRE O MÉDICO -->
 <section class="lp-sobre" id="sobre">
   <div class="cont">
     <div class="mosaico rv">
@@ -219,33 +245,32 @@
       <figure class="c"><img src="../assets/congresso-2.webp" alt="Dr. Anderson com colegas no Congresso Brasileiro de Cardiologia" loading="lazy"><figcaption>CBC 2026, Rio</figcaption></figure>
     </div>
     <div class="rv">
-      <span class="olho">Quem vai atender você</span>
-      <h2>Dr. Anderson Juliani</h2>
+      <span class="olho">Sobre o médico</span>
+      <h2>Dr. Anderson <em>Juliani</em></h2>
       <p class="frase-p">"Escolher o atendimento particular não foi para atender menos pessoas. Foi para conseguir atender cada pessoa do jeito que eu acredito."</p>
-      <p>Cardiologista com anos de hospital e terapia intensiva antes do consultório. Hoje atende adultos em Balneário Camboriú e online, com foco em prevenção, tratamento e acompanhamento individualizado, incluindo quem treina. Segue se atualizando nos congressos de cardiologia, também como palestrante.</p>
+      <p>Cardiologista com anos de hospital e terapia intensiva antes do consultório. Hoje atende em consultório particular em Balneário Camboriú, com foco em prevenção, tratamento e acompanhamento individualizado, incluindo quem pratica atividade física e atletas. Segue se atualizando nos congressos de cardiologia, também como palestrante.</p>
       <ul class="formacao">
         <li><b>Residência em Cardiologia</b> · Instituto de Cardiologia de Santa Catarina</li>
         <li><b>Residência em Clínica Médica</b> · Hospital Regional Hans Dieter Schmidt, Joinville</li>
         <li><b>Pós-graduação em Cardiologia do Esporte e do Exercício</b></li>
         <li><b>UTI e pós-operatório de cirurgia cardíaca</b> · Hospital Marieta Konder Bornhausen, Itajaí</li>
       </ul>
-      <div class="cred"><span>CRM/SC 23.173</span><span>RQE 27.868 · Cardiologia</span><span>5,0 ★★★★★ · 28 avaliações no Google</span></div>
-    </div>
-    <div class="deps rv">
-      <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explica com clareza, transmite segurança e passa muita confiança no tratamento, sempre com muita empatia.”</blockquote><figcaption>Ivonete N. <span>· avaliação no Google</span></figcaption></figure>
-      <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“A consulta é conduzida com muito conhecimento, escuta qualificada, atendimento humanizado e acolhedor!”</blockquote><figcaption>Gabriela M. <span>· avaliação no Google</span></figcaption></figure>
+      <div class="cred"><span>CRM/SC 23.173</span><span>RQE 27.868 · Cardiologia</span><span>Presencial e online</span></div>
+      <a class="btn btn-ouro" data-agendar="" href="#agendar">Agendar consulta</a>
     </div>
   </div>
 </section>
 
-<!-- 6. ONDE FICA + FORMULÁRIO -->
+<!-- 8. CONTATO + FORMULÁRIO -->
 <section class="contato lp-fim" id="contato">
   <div class="cont">
     <div class="rv">
-      <span class="olho">Onde fica</span>
-      <h2>Consultório no bairro Pioneiros, em Balneário Camboriú</h2>
+      <span class="olho">Agende sua consulta</span>
+      <h2>Pronto para cuidar do seu coração <em>com clareza</em>?</h2>
+      <p class="lead">Fale direto pelo WhatsApp ou deixe seus dados no formulário. A mensagem já chega pronta para a equipe.</p>
       <ul class="dados">
-        <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Endereço</b><span>R. Arthur Max Doose, 153, Pioneiros<br>Balneário Camboriú, SC · 88331-085</span></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Consultório</b><span>R. Arthur Max Doose, 153, Pioneiros<br>Balneário Camboriú, SC · 88331-085</span></div></li>
+        <li><span class="ic"><svg class="i"><use href="#i-zap"/></svg></span><div><b>WhatsApp</b><a data-agendar="" href="#agendar">(47) 99136-7710</a></div></li>
         <li><span class="ic"><svg class="i"><use href="#i-relogio"/></svg></span><div><b>Horário</b><span>Segunda a sexta, das 8h às 17h30</span></div></li>
         <li><span class="ic"><svg class="i"><use href="#i-video"/></svg></span><div><b>Online</b><span>Consulta e retorno a distância quando indicado</span></div></li>
       </ul>
@@ -253,14 +278,14 @@
     </div>
     <form class="form form-agendar rv" data-origem="contato" id="form-contato" novalidate>
     <h3 >Agende sua consulta</h3>
-    <p>Três respostas e você continua pelo WhatsApp com a equipe.</p>
-    <div class="campo"><label for="f-motivo">O que você procura?</label>
-      <select id="f-motivo" name="motivo" required><option value="">Selecione</option><option>Prevenção e check-up do coração</option><option>Pressão alta ou colesterol alto</option><option>Avaliação para treinar ou esporte</option><option>Plano de acompanhamento</option><option>Exame (ECG, MAPA ou Holter)</option><option>Palpitação ou arritmia</option><option>Outro motivo</option></select></div>
+    <p>Preencha em 20 segundos e continue pelo WhatsApp.</p>
+    <div class="campo"><label for="f-motivo">Motivo da consulta</label>
+      <select id="f-motivo" name="motivo" required><option value="">Selecione</option><option>Quero horário rápido (pressão, colesterol ou sintomas)</option><option>Prevenção e check-up do coração</option><option>Pressão alta ou colesterol alto</option><option>Avaliação para treinar ou esporte</option><option>Acompanhamento após infarto ou stent</option><option>Plano de acompanhamento</option><option>Palpitação ou arritmia</option><option>Exame (ECG, MAPA ou Holter)</option><option>Outro motivo</option></select></div>
     <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
     <div class="campo"><label for="f-tel">Seu WhatsApp</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
     <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar e abrir o WhatsApp</button>
     <p class="erro" role="alert" hidden></p>
-    <small>Atendimento particular, sem convênio. Seus dados vão só para a equipe do consultório, para agendar. <a href="../privacidade.html" target="_blank" rel="noopener">Privacidade</a></small>
+    <small>Seus dados vão para a equipe do consultório só para agendar a consulta. <a href="../privacidade.html" target="_blank" rel="noopener">Privacidade</a></small>
   </form>
   </div>
 </section>
@@ -277,14 +302,14 @@
   <form class="form form-agendar" data-origem="botao" id="form-botao" novalidate>
     <button class="fechar" type="button" aria-label="Fechar">&times;</button>
     <h3 id="m-titulo">Agende sua consulta</h3>
-    <p>Três respostas e você continua pelo WhatsApp com a equipe.</p>
-    <div class="campo"><label for="m-motivo">O que você procura?</label>
-      <select id="m-motivo" name="motivo" required><option value="">Selecione</option><option>Prevenção e check-up do coração</option><option>Pressão alta ou colesterol alto</option><option>Avaliação para treinar ou esporte</option><option>Plano de acompanhamento</option><option>Exame (ECG, MAPA ou Holter)</option><option>Palpitação ou arritmia</option><option>Outro motivo</option></select></div>
+    <p>Preencha em 20 segundos e continue pelo WhatsApp.</p>
+    <div class="campo"><label for="m-motivo">Motivo da consulta</label>
+      <select id="m-motivo" name="motivo" required><option value="">Selecione</option><option>Quero horário rápido (pressão, colesterol ou sintomas)</option><option>Prevenção e check-up do coração</option><option>Pressão alta ou colesterol alto</option><option>Avaliação para treinar ou esporte</option><option>Acompanhamento após infarto ou stent</option><option>Plano de acompanhamento</option><option>Palpitação ou arritmia</option><option>Exame (ECG, MAPA ou Holter)</option><option>Outro motivo</option></select></div>
     <div class="campo"><label for="m-nome">Seu nome</label><input id="m-nome" name="nome" autocomplete="name" required></div>
     <div class="campo"><label for="m-tel">Seu WhatsApp</label><input id="m-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
     <button class="btn btn-zap" type="submit"><svg><use href="#i-zap"/></svg>Enviar e abrir o WhatsApp</button>
     <p class="erro" role="alert" hidden></p>
-    <small>Atendimento particular, sem convênio. Seus dados vão só para a equipe do consultório, para agendar. <a href="../privacidade.html" target="_blank" rel="noopener">Privacidade</a></small>
+    <small>Seus dados vão para a equipe do consultório só para agendar a consulta. <a href="../privacidade.html" target="_blank" rel="noopener">Privacidade</a></small>
   </form>
 </dialog>
 

@@ -3,17 +3,18 @@
 Endereço de teste: https://crase-ag.github.io/site-dr-anderson-juliani/lp/
 A página está com `noindex`, para não competir com o site institucional no Google.
 
-## As 6 dobras
-1. **Topo**: o título muda conforme a campanha. Logo abaixo vêm quatro pontos: horário na mesma semana, particular, exames no consultório e planos de 6 ou 12 meses. Depois a nota 5,0 do Google e uma foto real.
-2. **Atendimento rápido + o que você encontra no consultório**: primeiro um bloco escuro com "não espere meses", os sintomas e o aviso de emergência (192). Depois ECG, MAPA e Holter, e o bloco vermelho do que não é feito. Juntamos as duas partes numa dobra para manter 6 no total. O horário rápido é o argumento mais forte contra o convênio, por isso fica logo depois do topo.
-3. **Esporte**.
-4. **Planos de Cuidado**: o mesmo texto do site (6 ou 12 meses, nutricionista, educação física, canal direto), os 3 passos e os 8 planos. Cada plano abre o formulário com o motivo "Plano de acompanhamento" e registra qual plano foi tocado (origem `plano-...`). Não há link para a página do plano, para não criar saída.
-5. **Quem atende**: foto de palestrante no congresso, a frase sobre o atendimento particular, 4 linhas de formação, CRM, RQE e 2 avaliações reais do Google.
-6. **Onde fica**: endereço, horário e mapa, com o formulário ao lado.
+## As 8 dobras (reunião de 17/12/2026)
+Títulos e textos copiados do site, sem reescrever. O layout da LP foi mantido.
+1. **Topo**: "Cuido do seu coração para você viver mais e sem medo.", com o texto, o CTA e o aviso de atendimento particular do site. Nas campanhas com `?tema=` o título continua mudando para bater com o anúncio.
+2. **Agenda rápida**: "A pressão subiu? O colesterol veio alterado? Não espere meses por uma consulta.", com os sintomas e o alerta de emergência.
+3. **Atendimento particular e exames**: os exames feitos no consultório e o bloco do que não é feito.
+4. **Avaliações do Google**: 3 depoimentos, a nota e os links para o Google, que abrem em outra aba.
+5. **Esporte**: "Performance de verdade é a que dura a vida toda".
+6. **Planos de acompanhamento**: "Um cuidado que vai além da consulta". O botão "Conhecer os planos" rola até a lista dos 8 planos, e cada plano abre o formulário.
+7. **Sobre o médico**: as fotos da palestra e dos congressos, a formação e o botão "Agendar consulta".
+8. **Agendamento e contato**: os mesmos textos do site, com o formulário.
 
-(17/12/2026) Incrementada com as informações-chave do site, sem passar de 6 dobras.
-
-Sem menu, sem Instagram, sem blog e sem links para fora. O único link é o de Privacidade (exigência da LGPD), que abre em outra aba.
+Sem menu, sem Instagram e sem blog. Os únicos links para fora são os das avaliações do Google, que a reunião de 17/12 pediu, e o de Privacidade (exigência da LGPD), que abre em outra aba.
 
 ## Título por campanha (`?tema=`)
 A página aceita só esta lista fechada. Sem o parâmetro, vale o texto de consulta.
