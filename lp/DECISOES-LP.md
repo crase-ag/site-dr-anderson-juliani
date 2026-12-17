@@ -4,12 +4,14 @@ Endereço de teste: https://crase-ag.github.io/site-dr-anderson-juliani/lp/
 A página está com `noindex`, para não competir com o site institucional no Google.
 
 ## As 6 dobras
-1. **Topo**: o título muda conforme a campanha. Logo abaixo vêm três filtros (particular, exames no consultório, plano de acompanhamento), a nota 5,0 do Google e uma foto real.
-2. **O que você encontra no consultório**: ECG, MAPA e Holter, e depois o bloco vermelho do que não é feito. O filtro de convênio aparece cedo porque o site atual faz isso e converte bem.
+1. **Topo**: o título muda conforme a campanha. Logo abaixo vêm quatro pontos: horário na mesma semana, particular, exames no consultório e planos de 6 ou 12 meses. Depois a nota 5,0 do Google e uma foto real.
+2. **Atendimento rápido + o que você encontra no consultório**: primeiro um bloco escuro com "não espere meses", os sintomas e o aviso de emergência (192). Depois ECG, MAPA e Holter, e o bloco vermelho do que não é feito. Juntamos as duas partes numa dobra para manter 6 no total. O horário rápido é o argumento mais forte contra o convênio, por isso fica logo depois do topo.
 3. **Esporte**.
-4. **Plano de acompanhamento**, com os 3 passos. Esses passos também explicam a consulta.
-5. **Quem atende**: CRM, RQE e 2 avaliações reais do Google.
+4. **Planos de Cuidado**: o mesmo texto do site (6 ou 12 meses, nutricionista, educação física, canal direto), os 3 passos e os 8 planos. Cada plano abre o formulário com o motivo "Plano de acompanhamento" e registra qual plano foi tocado (origem `plano-...`). Não há link para a página do plano, para não criar saída.
+5. **Quem atende**: foto de palestrante no congresso, a frase sobre o atendimento particular, 4 linhas de formação, CRM, RQE e 2 avaliações reais do Google.
 6. **Onde fica**: endereço, horário e mapa, com o formulário ao lado.
+
+(17/12/2026) Incrementada com as informações-chave do site, sem passar de 6 dobras.
 
 Sem menu, sem Instagram, sem blog e sem links para fora. O único link é o de Privacidade (exigência da LGPD), que abre em outra aba.
 

@@ -28,9 +28,17 @@
 .nota-hero span{color:#E2A23B;letter-spacing:2px}
 .lp-sobre{background:var(--gelo)}
 .lp-sobre .cont{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,72px);align-items:center}
-.lp-sobre .retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.lp-sobre .cont{align-items:start}
+.lp-sobre .deps{grid-column:1/-1;margin-top:0}
+.lp-sobre .cred{margin-bottom:0}
+.lp-rapido{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--grafite);color:var(--gelo);padding:clamp(28px,4vw,48px);margin-bottom:clamp(36px,5vw,56px)}
+.lp-rapido h2{color:var(--gelo);margin:0 0 16px;font-size:clamp(28px,3.4vw,42px)}
+.lp-rapido .olho{color:var(--rosado)}
+.lp-rapido .lead{color:rgba(246,241,236,.85);margin-bottom:24px}
+.lp-rapido .lead b{color:var(--gelo)}
+.lp-rapido .btn{max-width:100%;white-space:normal;text-align:left}
 .lp-sobre h2{margin:0 0 14px}
-.lp-sobre .deps{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px}
+.lp-sobre .deps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lp-sobre .dep{padding:22px}
 .lp-fim .dados a{pointer-events:none}
 .lp footer{padding:36px 0 32px}
@@ -40,7 +48,7 @@
 @media (max-width:1180px){.lp .topo .btn-ouro{display:inline-flex}}
 @media (max-width:860px){
   .lp-sobre .cont{grid-template-columns:minmax(0,1fr)}
-  .lp-sobre .retrato{max-width:320px}
+  .lp-rapido{grid-template-columns:minmax(0,1fr);padding:26px 20px}
   .lp-sobre .deps{grid-template-columns:none}
   .lp .topo .btn-ouro{display:none}
   .lp-hero .foto-hero img{aspect-ratio:16/10;object-position:50% 18%}
@@ -86,9 +94,10 @@
       <h1 id="t-h1">Consulta com cardiologista em Balneário Camboriú, sem pressa e com um plano claro</h1>
       <p class="lead" id="t-lead">Cerca de uma hora de consulta para entender a sua história, revisar seus exames e sair sabendo o que fazer. Prevenção, pressão alta, colesterol, check-up e avaliação para quem treina.</p>
       <ul class="pontos">
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Horário costuma sair na mesma semana</b>, conforme a agenda. Sem esperar meses.</span></li>
         <li><svg class="i"><use href="#i-check"/></svg><span><b>Particular</b>, presencial em Balneário Camboriú ou online. Não atendemos convênio.</span></li>
         <li><svg class="i"><use href="#i-check"/></svg><span><b>ECG, MAPA e Holter</b> feitos no próprio consultório.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Plano de acompanhamento</b> para seguir com o mesmo médico depois da consulta.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Planos de acompanhamento</b> de 6 ou 12 meses com o mesmo médico.</span></li>
       </ul>
       <a class="btn btn-zap" data-agendar="" data-tema-cta href="#agendar"><svg><use href="#i-zap"/></svg><span id="t-cta">Agendar consulta</span></a>
       <div class="nota-hero"><b>5,0</b><span aria-hidden="true">★★★★★</span>28 avaliações no Google</div>
@@ -100,13 +109,27 @@
   </div>
 </section>
 
-<!-- 2. EXAMES E O QUE NÃO FAZEMOS -->
+<!-- 2. ATENDIMENTO RÁPIDO + EXAMES -->
 <section class="antes lp-exames" id="exames">
   <div class="cont">
-    <div class="antes-top rv">
-      <span class="olho">Antes de agendar</span>
-      <h2>O que você encontra no consultório</h2>
-      <p class="lead">Atendimento <b>particular</b>, sem convênio, nem Unimed nem outros planos. Os valores são informados pelo WhatsApp.</p>
+    <div class="lp-rapido rv">
+      <div>
+        <span class="olho">Atendimento rápido</span>
+        <h2>A pressão subiu? O colesterol veio alterado? Não espere meses por uma consulta</h2>
+        <p class="lead">Pelo plano de saúde, a espera pode passar de três meses. Aqui você costuma conseguir horário ainda nesta semana, conforme a agenda. Atendimento <b>particular</b>, sem convênio; os valores são informados pelo WhatsApp.</p>
+        <a class="btn btn-zap" data-agendar="Pressão alta ou colesterol alto" data-origem="horario-rapido" href="#agendar"><svg><use href="#i-zap"/></svg>Quero um horário esta semana</a>
+      </div>
+      <div>
+        <ul class="sintomas">
+          <li><svg class="i"><use href="#i-pressao"/></svg>Sua pressão começou a ficar alta</li>
+          <li><svg class="i"><use href="#i-doc"/></svg>Colesterol ou triglicerídeos alterados</li>
+          <li><svg class="i"><use href="#i-pulso"/></svg>Falta de ar ao fazer esforço</li>
+          <li><svg class="i"><use href="#i-pulso"/></svg>Palpitação ou coração disparado</li>
+          <li><svg class="i"><use href="#i-pulso"/></svg>Cansaço fora do normal ou pernas inchadas</li>
+          <li><svg class="i"><use href="#i-pulso"/></svg>Tontura ou desmaio</li>
+        </ul>
+        <p class="urgente"><b>Dor no peito forte agora?</b> Não espere a consulta: procure o pronto-socorro ou ligue 192.</p>
+      </div>
     </div>
     <div class="antes-ex rv">
       <div class="faz-ex">
@@ -154,29 +177,35 @@
   </div>
 </section>
 
-<!-- 4. PLANO DE ACOMPANHAMENTO -->
+<!-- 4. PLANOS DE ACOMPANHAMENTO -->
 <section class="acomp" id="acompanhamento">
   <div class="cont">
     <div class="acomp-topo">
       <figure class="rv">
-        <img src="../assets/consulta-explicando.webp" alt="Dr. Anderson Juliani em consulta com paciente" width="900" height="1350" loading="lazy">
+        <img src="../assets/acompanhamento.webp" alt="Dr. Anderson Juliani sentado à mesa do consultório, sorrindo" width="900" height="1350" loading="lazy">
+        <figcaption>"Quero ser o médico que conhece a sua história."</figcaption>
       </figure>
       <div class="rv">
-        <span class="olho">Plano de acompanhamento</span>
-        <h2>Um cardiologista que acompanha você, não só uma consulta</h2>
-        <p class="lead">Pressão, colesterol, peso, sono e treino mudam ao longo dos meses. No plano de acompanhamento, você segue com o mesmo médico, que já conhece o seu histórico.</p>
+        <span class="olho">Planos de Cuidado em Cardiologia</span>
+        <h2>Um cuidado que vai além da consulta</h2>
+        <p class="lead">Programas de 6 ou 12 meses que unem acompanhamento cardiológico, orientação nutricional e atividade física, para prevenir, controlar o que já foi diagnosticado e viver com mais saúde.</p>
         <ul class="tem">
-          <li><svg class="i"><use href="#i-zap"/></svg><span><b>Contato pelo WhatsApp</b> para tirar dúvidas e enviar medidas e exames entre as consultas.</span></li>
-          <li><svg class="i"><use href="#i-pulso"/></svg><span><b>Ajustes no tempo certo</b> de remédios, exames e hábitos, sem esperar meses pelo retorno.</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Retornos presenciais ou online</b> para revisar a evolução.</span></li>
+          <li><svg class="i"><use href="#i-cal"/></svg><span><b>Consultas periódicas</b> com metas de saúde definidas e acompanhadas.</span></li>
+          <li><svg class="i"><use href="#i-remedio"/></svg><span><b>Ajuste das medicações</b> e acompanhamento dos exames cardiovasculares.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Nutricionista e educação física</b> integrados ao tratamento, e bioimpedância quando indicada.</span></li>
+          <li><svg class="i"><use href="#i-zap"/></svg><span><b>Canal direto</b> para dúvidas sobre o tratamento, conforme as regras do programa.</span></li>
         </ul>
-        <a class="btn btn-ouro" data-agendar="Plano de acompanhamento" href="#agendar">Quero ser acompanhado</a>
+        <a class="btn btn-ouro" data-agendar="Plano de acompanhamento" href="#agendar">Quero conhecer os planos</a>
       </div>
     </div>
     <div class="como rv">
-      <div><span>1</span><h3>Consulta completa</h3><p>Escuta, exame físico e revisão dos seus exames. Você sai com um plano.</p></div>
-      <div><span>2</span><h3>Fase mais próxima</h3><p>Nos primeiros meses, contato frequente para ajustar o tratamento e os hábitos.</p></div>
-      <div><span>3</span><h3>Seguimento contínuo</h3><p>Depois, o acompanhamento segue no seu ritmo, com quem já conhece você.</p></div>
+      <div><span>1</span><h3>Avaliação cardiológica</h3><p>A consulta completa define o seu ponto de partida, os seus riscos e as suas metas.</p></div>
+      <div><span>2</span><h3>Escolha do programa</h3><p>Você recebe a indicação do plano mais adequado, de 6 ou 12 meses.</p></div>
+      <div><span>3</span><h3>Acompanhamento</h3><p>Consultas, nutrição, exercício e canal direto, com o médico que já conhece você.</p></div>
+    </div>
+    <div class="para planos-chips rv">
+      <b>Há um plano para cada caso. Toque no seu:</b>
+      <a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-hipertensao">Hipertensão arterial</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-colesterol">Colesterol e aterosclerose</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-coronaria">Doença coronariana e pós-infarto</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-insuficiencia">Insuficiência cardíaca</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-fibrilacao">Fibrilação atrial</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-obesidade">Obesidade e saúde cardiometabólica</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-esporte">Esporte e performance</a><a href="#agendar" data-agendar="Plano de acompanhamento" data-origem="plano-prevencao">Prevenção e longevidade</a>
     </div>
   </div>
 </section>
@@ -184,16 +213,27 @@
 <!-- 5. QUEM ATENDE + AVALIAÇÕES -->
 <section class="lp-sobre" id="sobre">
   <div class="cont">
-    <div class="retrato rv"><img src="../assets/retrato-terno.webp" alt="Retrato do Dr. Anderson Juliani" width="900" height="1125" loading="lazy"></div>
+    <div class="mosaico rv">
+      <figure class="a"><img src="../assets/palestra-socesc.webp" alt="Dr. Anderson Juliani palestrando no XIX Congresso Catarinense de Cardiologia" width="900" height="1200" loading="lazy" style="object-position:50% 40%"><figcaption style="top:0;bottom:auto">Palestrante · Congresso Catarinense 2025</figcaption></figure>
+      <figure class="b"><img src="../assets/retrato-terno.webp" alt="Retrato do Dr. Anderson Juliani de terno no consultório" loading="lazy" style="object-position:50% 25%"></figure>
+      <figure class="c"><img src="../assets/congresso-2.webp" alt="Dr. Anderson com colegas no Congresso Brasileiro de Cardiologia" loading="lazy"><figcaption>CBC 2026, Rio</figcaption></figure>
+    </div>
     <div class="rv">
       <span class="olho">Quem vai atender você</span>
       <h2>Dr. Anderson Juliani</h2>
-      <p>Cardiologista em Balneário Camboriú, CRM/SC 23.173, RQE 27.868. Atende adultos, presencialmente e online, com foco em prevenção, pressão alta, colesterol e acompanhamento. Decisão baseada em evidência, explicada em linguagem simples.</p>
-      <div class="deps">
-        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explica com clareza, transmite segurança e passa muita confiança no tratamento, sempre com muita empatia.”</blockquote><figcaption>Ivonete N. <span>· avaliação no Google</span></figcaption></figure>
-        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“A consulta é conduzida com muito conhecimento, escuta qualificada, atendimento humanizado e acolhedor!”</blockquote><figcaption>Gabriela M. <span>· avaliação no Google</span></figcaption></figure>
-      </div>
-      <p style="margin-top:14px;font-size:14px"><b>5,0 ★★★★★</b> · 28 avaliações no Google</p>
+      <p class="frase-p">"Escolher o atendimento particular não foi para atender menos pessoas. Foi para conseguir atender cada pessoa do jeito que eu acredito."</p>
+      <p>Cardiologista com anos de hospital e terapia intensiva antes do consultório. Hoje atende adultos em Balneário Camboriú e online, com foco em prevenção, tratamento e acompanhamento individualizado, incluindo quem treina. Segue se atualizando nos congressos de cardiologia, também como palestrante.</p>
+      <ul class="formacao">
+        <li><b>Residência em Cardiologia</b> · Instituto de Cardiologia de Santa Catarina</li>
+        <li><b>Residência em Clínica Médica</b> · Hospital Regional Hans Dieter Schmidt, Joinville</li>
+        <li><b>Pós-graduação em Cardiologia do Esporte e do Exercício</b></li>
+        <li><b>UTI e pós-operatório de cirurgia cardíaca</b> · Hospital Marieta Konder Bornhausen, Itajaí</li>
+      </ul>
+      <div class="cred"><span>CRM/SC 23.173</span><span>RQE 27.868 · Cardiologia</span><span>5,0 ★★★★★ · 28 avaliações no Google</span></div>
+    </div>
+    <div class="deps rv">
+      <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explica com clareza, transmite segurança e passa muita confiança no tratamento, sempre com muita empatia.”</blockquote><figcaption>Ivonete N. <span>· avaliação no Google</span></figcaption></figure>
+      <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“A consulta é conduzida com muito conhecimento, escuta qualificada, atendimento humanizado e acolhedor!”</blockquote><figcaption>Gabriela M. <span>· avaliação no Google</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -257,8 +297,8 @@
     exames:{olho:'ECG, MAPA e Holter em Balneário Camboriú',h1:'Exames do coração no consultório, com a avaliação de um cardiologista',lead:'Eletrocardiograma, MAPA e Holter de 24 horas feitos no próprio consultório, com quem vai interpretar o resultado e explicar o que ele significa para você.',cta:'Agendar exame ou consulta',motivo:'Exame (ECG, MAPA ou Holter)',sobe:'exames'},
     esporte:{olho:'Avaliação para quem treina',h1:'Avaliação do coração para treinar com segurança em Balneário Camboriú',lead:'Antes de começar, de aumentar a carga ou de uma prova: consulta completa para entender como está o seu coração e treinar com tranquilidade.',cta:'Agendar avaliação para o esporte',motivo:'Avaliação para treinar ou esporte',sobe:'esporte'},
     checkup:{olho:'Check-up do coração',h1:'Check-up do coração com cardiologista em Balneário Camboriú',lead:'Consulta completa para avaliar pressão, colesterol, histórico da família e hábitos, com ECG no consultório quando indicado. Você sai sabendo o seu risco e o que fazer.',cta:'Agendar check-up',motivo:'Prevenção e check-up do coração'},
-    acompanhamento:{olho:'Plano de acompanhamento',h1:'Um cardiologista que acompanha você, não só uma consulta',lead:'Começa com uma consulta completa e segue com contato pelo WhatsApp, ajustes no tempo certo e retornos presenciais ou online, sempre com o mesmo médico.',cta:'Quero ser acompanhado',motivo:'Plano de acompanhamento',sobe:'acompanhamento'},
-    pressao:{olho:'Pressão alta e colesterol',h1:'Tratamento de pressão alta e colesterol com cardiologista em Balneário Camboriú',lead:'Consulta completa, MAPA de 24 horas no consultório quando indicado e um plano com metas claras, com acompanhamento de perto.',cta:'Agendar consulta',motivo:'Pressão alta ou colesterol alto'}
+    acompanhamento:{olho:'Planos de Cuidado em Cardiologia',h1:'Acompanhamento cardiológico de 6 ou 12 meses em Balneário Camboriú',lead:'Começa com uma consulta completa e segue com consultas periódicas, ajuste das medicações, nutricionista, educação física e canal direto, sempre com o mesmo médico.',cta:'Quero conhecer os planos',motivo:'Plano de acompanhamento',sobe:'acompanhamento'},
+    pressao:{olho:'Pressão alta e colesterol',h1:'Tratamento de pressão alta e colesterol com cardiologista em Balneário Camboriú',lead:'Horário costuma sair na mesma semana. Consulta completa, MAPA de 24 horas no consultório quando indicado e um plano com metas claras, com acompanhamento de perto.',cta:'Agendar consulta',motivo:'Pressão alta ou colesterol alto'}
   };
   var k=(new URLSearchParams(location.search).get('tema')||'').toLowerCase().replace(/[^a-z]/g,'');
   var t=T[k]; if(!t)return;
