@@ -3,18 +3,19 @@
 Endereço de teste: https://crase-ag.github.io/site-dr-anderson-juliani/lp/
 A página está com `noindex`, para não competir com o site institucional no Google.
 
-## As 8 dobras (reunião de 17/12/2026)
+## As 9 dobras (reunião de 17/12/2026)
 Títulos e textos copiados do site, sem reescrever. O layout da LP foi mantido.
 1. **Topo**: "Cuido do seu coração para você viver mais e sem medo.", com o texto, o CTA e o aviso de atendimento particular do site. Nas campanhas com `?tema=` o título continua mudando para bater com o anúncio.
 2. **Agenda rápida**: "A pressão subiu? O colesterol veio alterado? Não espere meses por uma consulta.", com os sintomas e o alerta de emergência.
-3. **Atendimento particular e exames**: os exames feitos no consultório e o bloco do que não é feito.
-4. **Avaliações do Google**: 3 depoimentos, a nota e os links para o Google, que abrem em outra aba.
-5. **Esporte**: "Performance de verdade é a que dura a vida toda".
-6. **Planos de acompanhamento**: "Um cuidado que vai além da consulta". O botão "Conhecer os planos" rola até a lista dos 8 planos, e cada plano abre o formulário.
-7. **Sobre o médico**: as fotos da palestra e dos congressos, a formação e o botão "Agendar consulta".
-8. **Agendamento e contato**: os mesmos textos do site, com o formulário.
+3. **Por onde você começa**: as 4 abas do site (Quero prevenir, Pressão ou colesterol alto, Treino ou sou atleta, Já tive infarto ou uso stent). O botão "Qual avaliação é a minha?", no topo, leva até aqui.
+4. **Atendimento particular e exames**: os exames feitos no consultório e o bloco do que não é feito.
+5. **Avaliações do Google**: 4 depoimentos e a nota, sem link para o Google, para não criar saída.
+6. **Esporte**: foto de treino na rua. "Performance de verdade é a que dura a vida toda".
+7. **Planos de acompanhamento**: "Um cuidado que vai além da consulta". O botão "Conhecer os planos" rola até a lista dos 8 planos, e cada plano abre o formulário.
+8. **Sobre o médico**: as fotos da palestra e dos congressos, a formação e o botão "Agendar consulta".
+9. **Agendamento e contato**: os mesmos textos do site, com o formulário.
 
-Sem menu, sem Instagram e sem blog. Os únicos links para fora são os das avaliações do Google, que a reunião de 17/12 pediu, e o de Privacidade (exigência da LGPD), que abre em outra aba.
+Sem menu, sem Instagram, sem blog e sem links para fora. O único link é o de Privacidade (exigência da LGPD), que abre em outra aba.
 
 ## Título por campanha (`?tema=`)
 A página aceita só esta lista fechada. Sem o parâmetro, vale o texto de consulta.

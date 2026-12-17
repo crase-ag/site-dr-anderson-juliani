@@ -41,6 +41,10 @@
 .lp-sobre .deps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lp-sobre .dep{padding:22px}
 .lp footer{padding:36px 0 32px}
+.lp .deps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp .nota small{text-decoration:none}
+@media (max-width:1100px) and (min-width:861px){.lp .deps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.lp .deps4{grid-template-columns:none}}
 .lp footer .aviso{margin-top:0;padding-top:0;border-top:0}
 .lp footer a{color:var(--gelo)}
 .lp-exames .faz-ex h3,.lp-exames .nao-ex h3{margin-bottom:14px}
@@ -93,6 +97,7 @@
       <h1 id="t-h1">Cuido do seu coração para você <em>viver mais</em> e <em>sem medo</em>.</h1>
       <p class="lead" id="t-lead">Cardiologia clínica e do esporte com consulta sem pressa, explicação clara e um plano que você entende. Para quem quer prevenir ou continuar o tratamento: pressão alta, colesterol, depois de um infarto ou para treinar com segurança.</p>
       <a class="btn btn-zap" data-agendar="" data-tema-cta href="#agendar"><svg><use href="#i-zap"/></svg><span id="t-cta">Agendar pelo WhatsApp</span></a>
+      <a class="btn btn-linha" href="#por-onde">Qual avaliação é a minha?</a>
       <p class="obs">Atendimento particular, presencial e online. Não atendemos convênio.</p>
       <div class="nota-hero"><b>5,0</b><span aria-hidden="true">★★★★★</span>28 avaliações no Google</div>
     </div>
@@ -126,7 +131,77 @@
   </div>
 </section>
 
-<!-- 3. PARTICULAR + EXAMES -->
+<!-- 3. POR ONDE VOCÊ COMEÇA -->
+<section class="perfis" id="por-onde">
+  <div class="cont">
+    <div class="cab rv">
+      <span class="olho">Por onde você começa</span>
+      <h2>Escolha o que mais <em>parece com você</em></h2>
+      <p class="lead">Cada coração chega à consulta por um motivo. Veja o que merece atenção no seu caso e o que a avaliação faz por você.</p>
+    </div>
+
+    <div class="abas rv" role="tablist" aria-label="Perfis de paciente">
+      <button class="aba" role="tab" id="t-prevenir" aria-controls="p-prevenir" aria-selected="true">Quero prevenir</button>
+      <button class="aba" role="tab" id="t-pressao" aria-controls="p-pressao" aria-selected="false" tabindex="-1">Pressão ou colesterol alto</button>
+      <button class="aba" role="tab" id="t-treino" aria-controls="p-treino" aria-selected="false" tabindex="-1">Treino ou sou atleta</button>
+      <button class="aba" role="tab" id="t-infarto" aria-controls="p-infarto" aria-selected="false" tabindex="-1">Já tive infarto ou uso stent</button>
+    </div>
+
+    <div class="painel rv" role="tabpanel" id="p-prevenir" aria-labelledby="t-prevenir">
+      <div class="txt">
+        <h3>Prevenção cardiovascular</h3>
+        <p>Metade dos infartos acontece em quem nunca teve sintoma antes. A avaliação de risco existe para enxergar o problema enquanto ainda há tempo de agir.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Histórico familiar de infarto, AVC ou morte súbita</li><li>Mais de 40 anos sem check-up do coração</li><li>Sedentarismo, excesso de peso ou diabetes</li><li>Tabagismo, hoje ou no passado</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Cálculo do seu risco cardiovascular</li><li>Exames escolhidos para o seu perfil</li><li>Plano de prevenção individual</li><li>Metas claras de pressão, colesterol e hábitos</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-agendar="Prevenção e check-up do coração" href="#agendar"><svg><use href="#i-zap"/></svg>Quero minha avaliação</a>
+      </div>
+      <div class="lado"><img src="../assets/prevencao-consulta.webp" alt="" loading="lazy" style="object-position:50% 35%"><p class="frase">"Meu foco é reconhecer o risco enquanto ainda há tempo de agir."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-pressao" aria-labelledby="t-pressao" hidden>
+      <div class="txt">
+        <h3>Hipertensão e colesterol</h3>
+        <p>Pressão de 13 por 9 não é "normal" só porque sempre foi assim. E colesterol alto não dói: o dano nas artérias é silencioso e se acumula ano após ano.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Medidas repetidas perto de 13 por 9 ou acima</li><li>LDL alto, mesmo sem sintoma nenhum</li><li>Vontade de parar o remédio por conta própria</li><li>Dor de cabeça, cansaço ou falta de ar sem explicação</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Confirmação do diagnóstico (MAPA quando indicado)</li><li>Busca de lesão em coração, rins e vasos</li><li>Ajuste de remédio, dieta e atividade física</li><li>Acompanhamento até a meta ser atingida</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-agendar="Pressão alta ou colesterol alto" href="#agendar"><svg><use href="#i-zap"/></svg>Quero controlar com estratégia</a>
+      </div>
+      <div class="lado"><img src="../assets/aferindo-pressao.webp" alt="" loading="lazy" style="object-position:50% 40%"><p class="frase">"Se 13 por 9 já virou algo normal na sua rotina, pare de normalizar."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-treino" aria-labelledby="t-treino" hidden>
+      <div class="txt">
+        <h3>Cardiologia do esporte</h3>
+        <p>Condicionamento físico não é sinônimo de artéria limpa. Antes de aumentar a intensidade, vale saber como o seu coração responde ao esforço.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Dor no peito, palpitação ou tontura no treino</li><li>Falta de ar desproporcional ao esforço</li><li>Morte súbita na família</li><li>Uso de anabolizantes, agora ou no passado</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Avaliação pré-participação esportiva</li><li>Diferenciar coração de atleta de doença</li><li>Orientação de intensidade, zonas e VO₂</li><li>Liberação e acompanhamento do treino</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-agendar="Avaliação para treinar ou esporte" href="#agendar"><svg><use href="#i-zap"/></svg>Quero treinar com segurança</a>
+      </div>
+      <div class="lado"><img src="../assets/esporte-consultorio.webp" alt="" loading="lazy" style="object-position:50% 30%"><p class="frase">"Treinar forte é importante. Treinar com segurança é essencial."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-infarto" aria-labelledby="t-infarto" hidden>
+      <div class="txt">
+        <h3>Depois do infarto ou do stent</h3>
+        <p>Depois de um susto, a pergunta é: posso voltar a viver normalmente? Na maioria dos casos, sim. E a atividade física com acompanhamento faz parte do tratamento.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Infarto, stent, cateterismo ou ponte de safena</li><li>Dúvida se pode parar a estatina</li><li>Medo de voltar a treinar</li><li>Sintomas novos aos esforços</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Revisão completa dos remédios e das metas</li><li>Prevenção de um novo evento</li><li>Plano de retorno gradual à atividade física</li><li>Seguimento próximo, presencial ou online</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-agendar="Acompanhamento após infarto ou stent" href="#agendar"><svg><use href="#i-zap"/></svg>Quero ser acompanhado</a>
+      </div>
+      <div class="lado"><img src="../assets/acolhimento-paciente.webp" alt="" loading="lazy" style="object-position:60% 25%"><p class="frase">"Voltar a treinar não é sobre coragem. É sobre fazer isso com segurança, no tempo certo."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PARTICULAR + EXAMES -->
 <section class="antes lp-exames" id="exames">
   <div class="cont">
     <div class="antes-top rv">
@@ -158,7 +233,7 @@
   </div>
 </section>
 
-<!-- 4. AVALIAÇÕES -->
+<!-- 5. AVALIAÇÕES -->
 <section class="avaliacoes" id="avaliacoes">
   <div class="cont">
     <div class="aval-topo rv">
@@ -166,25 +241,25 @@
         <span class="olho">Quem já se consultou</span>
         <h2>O que os pacientes dizem <em>no Google</em></h2>
       </div>
-      <a class="nota" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x94d8c920fcf61641:0xcfca42cdc9245d9e" target="_blank" rel="noopener"><b>5,0</b><span class="estrelas" aria-hidden="true">★★★★★</span><small>28 avaliações no Google</small></a>
+      <div class="nota"><b>5,0</b><span class="estrelas" aria-hidden="true">★★★★★</span><small>28 avaliações no Google</small></div>
     </div>
-    <div class="deps rv">
+    <div class="deps deps4 rv">
         <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explica com clareza, transmite segurança e passa muita confiança no tratamento, sempre com muita empatia. Saí com todas as dúvidas esclarecidas e com a certeza de estar muito bem acompanhado.”</blockquote><figcaption>Ivonete N. <span>· avaliação no Google</span></figcaption></figure>
         <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Fomos recebidos com muita atenção, respeito e profissionalismo. A forma calma, humana e dedicada com que ele conduziu o atendimento nos trouxe segurança e confiança.”</blockquote><figcaption>Joice M. <span>· avaliação no Google</span></figcaption></figure>
+        <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Explicou tudo com clareza, me deixou tranquila durante toda consulta e demonstrou muita empatia e humanização no atendimento.”</blockquote><figcaption>Renata F. <span>· avaliação no Google</span></figcaption></figure>
         <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>“Estávamos de férias e minha esposa precisava de cuidados cardíacos. Entramos em contato com o Dr. Anderson sem conhecê-lo, e ele imediatamente se ofereceu para atendê-la. O atendimento e o acompanhamento foram impecáveis.”</blockquote><figcaption>Santiago G. <span>· avaliação no Google</span></figcaption></figure>
     </div>
     <div class="aval-acoes rv">
       <a class="btn btn-ouro" data-agendar="" href="#agendar">Agendar consulta</a>
-      <a class="btn btn-linha" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x94d8c920fcf61641:0xcfca42cdc9245d9e" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
     </div>
   </div>
 </section>
 
-<!-- 5. ESPORTE -->
+<!-- 6. ESPORTE -->
 <section class="esporte" id="esporte">
   <div class="cont">
     <div class="foto rv">
-      <img src="../assets/esporte-consultorio.webp" alt="Dr. Anderson Juliani conversando com paciente no consultório" width="800" height="910" loading="lazy" style="object-position:50% 30%">
+      <img src="../assets/treino.webp" alt="Dr. Anderson Juliani de roupa de treino olhando o mar" width="800" height="910" loading="lazy">
       <span class="tag">Para quem treina</span>
     </div>
     <div class="rv">
@@ -203,7 +278,7 @@
   </div>
 </section>
 
-<!-- 6. PLANOS DE ACOMPANHAMENTO -->
+<!-- 7. PLANOS DE ACOMPANHAMENTO -->
 <section class="acomp" id="acompanhamento">
   <div class="cont">
     <div class="acomp-topo">
@@ -236,7 +311,7 @@
   </div>
 </section>
 
-<!-- 7. SOBRE O MÉDICO -->
+<!-- 8. SOBRE O MÉDICO -->
 <section class="lp-sobre" id="sobre">
   <div class="cont">
     <div class="mosaico rv">
@@ -261,7 +336,7 @@
   </div>
 </section>
 
-<!-- 8. CONTATO + FORMULÁRIO -->
+<!-- 9. CONTATO + FORMULÁRIO -->
 <section class="contato lp-fim" id="contato">
   <div class="cont">
     <div class="rv">
