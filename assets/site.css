@@ -285,7 +285,6 @@ header.topo{position:sticky;top:0;z-index:50;background:var(--branco);border-bot
 .sintomas li{background:rgba(246,241,236,.07);padding:18px;display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
 .sintomas svg{color:var(--rosado);flex:none;margin-top:2px}
 .urgente{margin-top:16px;font-size:14px;color:rgba(246,241,236,.8)}.urgente b{color:var(--gelo)}
-.mosaico .b{grid-row:span 2;aspect-ratio:auto}
 @media (max-width:860px){.rapido .cont{grid-template-columns:minmax(0,1fr)}.nao-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.antes .grade{grid-template-columns:1fr}.sintomas{grid-template-columns:1fr}}
 .erro{color:var(--bordo);font-size:14px;font-weight:600;margin-top:10px}
 .form .btn[disabled]{opacity:.7;cursor:wait}
@@ -462,3 +461,6 @@ footer nav a:hover{color:var(--gelo)}
 .planos-chips a:hover{background:var(--bordo);color:var(--gelo)}
 .acomp .para.planos-chips{gap:8px}
 .mais{color:var(--bordo);margin-top:18px}
+.formacao{list-style:none;margin:20px 0 0;border-top:1px solid var(--linha)}
+.formacao li{padding:11px 0;border-bottom:1px solid var(--linha);font-size:15px;line-height:1.45}
+.formacao b{font-weight:600}
