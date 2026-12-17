@@ -12,7 +12,7 @@
       var f=modal.querySelector('form');
       e.preventDefault();
       if(a.dataset.agendar)f.motivo.value=a.dataset.agendar;
-      var c=a.closest('section,header,.barra');origem=!c?'botao':c.id||(c.matches('.barra')?'barra-celular':c.tagName==='HEADER'?'topo':c.className.split(' ').pop());
+      var c=a.closest('section,header,.barra');origem=a.dataset.origem?a.dataset.origem:!c?'botao':c.id||(c.matches('.barra')?'barra-celular':c.tagName==='HEADER'?'topo':c.className.split(' ').pop());
       modal.showModal();
       setTimeout(function(){f.nome.focus()},50);
     });

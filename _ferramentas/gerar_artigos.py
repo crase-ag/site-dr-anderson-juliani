@@ -67,12 +67,12 @@ def pecas_do_site():
 def ajustar_navegacao(h, prefixo):
     h = re.sub(r'(<a\b[^>]*?)href="#(?!agendar")([^"]*)"', lambda m: f'{m.group(1)}href="{prefixo}index.html#{m.group(2)}"', h)
     h = h.replace('href="privacidade.html"', f'href="{prefixo}privacidade.html"')
-    h = h.replace('href="blog/"', f'href="{prefixo}blog/"')
+    h = re.sub(r'href="(blog|exames|acompanhamento)/', lambda m: f'href="{prefixo}{m.group(1)}/', h)
     h = h.replace('href="assets/', f'href="{prefixo}assets/').replace('src="assets/', f'src="{prefixo}assets/')
     return h
 
 
-def pagina(titulo, descricao, canonico, prefixo, conteudo, pecas, extra_head=''):
+def pagina(titulo, descricao, canonico, prefixo, conteudo, pecas, extra_head='', og_tipo='article'):
     corpo = '\n'.join([pecas['sprite'], pecas['faixa'], pecas['header'],
                        f'<main id="inicio">\n{conteudo}\n</main>', pecas['footer'], pecas['dialog'], pecas['barra']])
     corpo = ajustar_navegacao(corpo, prefixo)
@@ -86,7 +86,7 @@ def pagina(titulo, descricao, canonico, prefixo, conteudo, pecas, extra_head='')
 <link rel="canonical" href="{canonico}">
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descricao)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{og_tipo}">
 <link rel="icon" href="{prefixo}assets/favicon-aj.svg" type="image/svg+xml">
 <link rel="icon" href="{prefixo}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefixo}assets/apple-touch-icon.png">
