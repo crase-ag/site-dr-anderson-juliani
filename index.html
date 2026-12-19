@@ -172,6 +172,7 @@
     <div class="abas rv" role="tablist" aria-label="Perfis de paciente">
       <button class="aba" role="tab" id="t-prevenir" aria-controls="p-prevenir" aria-selected="true">Quero prevenir</button>
       <button class="aba" role="tab" id="t-pressao" aria-controls="p-pressao" aria-selected="false" tabindex="-1">Pressão ou colesterol alto</button>
+      <button class="aba" role="tab" id="t-obesidade" aria-controls="p-obesidade" aria-selected="false" tabindex="-1">Sobrepeso ou obesidade</button>
       <button class="aba" role="tab" id="t-treino" aria-controls="p-treino" aria-selected="false" tabindex="-1">Treino ou sou atleta</button>
       <button class="aba" role="tab" id="t-infarto" aria-controls="p-infarto" aria-selected="false" tabindex="-1">Já tive infarto ou uso stent</button>
     </div>
@@ -200,6 +201,19 @@
         <a class="btn btn-zap" data-agendar="Pressão alta ou colesterol alto" href="#agendar"><svg><use href="#i-zap"/></svg>Quero controlar com estratégia</a>
       </div>
       <div class="lado"><img src="assets/aferindo-pressao.webp" alt="" loading="lazy" style="object-position:50% 40%"><p class="frase">"Se 13 por 9 já virou algo normal na sua rotina, pare de normalizar."</p></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-obesidade" aria-labelledby="t-obesidade" hidden>
+      <div class="txt">
+        <h3>Obesidade e coração</h3>
+        <p>O excesso de peso não é só uma questão de balança. Ele deixa o organismo inflamado, afeta as artérias e aumenta o risco de infarto, AVC e insuficiência cardíaca. Por isso o cardiologista também trata o peso.</p>
+        <div class="duas">
+          <div class="alerta"><h4>Merece atenção</h4><ul><li>Sobrepeso ou gordura acumulada na barriga</li><li>Triglicerídeo ou colesterol alto</li><li>Glicose alta, pré-diabetes ou diabetes</li><li>Gordura no fígado</li></ul></div>
+          <div class="faz"><h4>Na consulta</h4><ul><li>Avaliação da síndrome metabólica e do risco do coração</li><li>Exames de colesterol, glicose e fígado</li><li>Plano para o peso com alimentação e atividade física</li><li>Seguimento próximo até a meta</li></ul></div>
+        </div>
+        <a class="btn btn-zap" data-agendar="Sobrepeso ou obesidade" href="#agendar"><svg><use href="#i-zap"/></svg>Quero cuidar do peso e do coração</a>
+      </div>
+      <div class="lado"><img src="assets/consulta-explicando.webp" alt="" loading="lazy" style="object-position:50% 25%"><p class="frase">"A obesidade tem impacto direto no coração. Tratar o peso é prevenir infarto e AVC."</p></div>
     </div>
 
     <div class="painel" role="tabpanel" id="p-treino" aria-labelledby="t-treino" hidden>
@@ -432,7 +446,7 @@
           <option value="">Selecione</option>
           <option>Quero horário rápido (pressão, colesterol ou sintomas)</option>
           <option>Prevenção e check-up do coração</option>
-          <option>Pressão alta ou colesterol alto</option>
+          <option>Pressão alta ou colesterol alto</option><option>Sobrepeso ou obesidade</option>
           <option>Avaliação para treinar ou esporte</option>
           <option>Acompanhamento após infarto ou stent</option>
           <option>Plano de acompanhamento</option>
@@ -477,7 +491,7 @@
           <option value="">Selecione</option>
           <option>Quero horário rápido (pressão, colesterol ou sintomas)</option>
           <option>Prevenção e check-up do coração</option>
-          <option>Pressão alta ou colesterol alto</option>
+          <option>Pressão alta ou colesterol alto</option><option>Sobrepeso ou obesidade</option>
           <option>Avaliação para treinar ou esporte</option>
           <option>Acompanhamento após infarto ou stent</option>
           <option>Plano de acompanhamento</option>
