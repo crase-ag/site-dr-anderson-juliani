@@ -79,6 +79,13 @@ def pagina(titulo, descricao, canonico, prefixo, conteudo, pecas, extra_head='',
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','GTM-WB6S5P9T');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
@@ -95,6 +102,10 @@ def pagina(titulo, descricao, canonico, prefixo, conteudo, pecas, extra_head='',
 {extra_head}<script>document.documentElement.classList.add('js');window.RAIZ='{prefixo}'</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB6S5P9T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 {corpo}
 <script src="{prefixo}assets/site.js"></script>
 </body>
