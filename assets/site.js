@@ -1,7 +1,8 @@
 (function(){
   var ZAP='5547991367710';
-  // Endereço do sistema que recebe os agendamentos (POST em JSON). Vazio = só abre o WhatsApp.
-  var ENDPOINT='';
+  // Repasse no próprio domínio que entrega o lead ao CRM do consultório (crm-anderson.crase.cloud).
+  // O token do CRM fica só no servidor, em crm-config.php. No github.io (homologação) não envia.
+  var ENDPOINT=/drandersonjuliani\.com\.br$/.test(location.hostname)?'/api/lead-crm.php':'';
   function link(msg){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg)}
 
   // todos os botões de agendar abrem o formulário
@@ -85,12 +86,18 @@
         pagina:location.href,pagina_tipo:tipoPagina,enviado_em:new Date().toISOString(),utm:utm,
         event_id:'aj-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};
       // evento de conversão sem dados pessoais nem clínicos (o motivo não vai para o pixel)
+      dl.push({event:'form_submit',event_id:dados.event_id,form_id:dados.origem,pagina_tipo:tipoPagina,page_path:location.pathname});
       dl.push({event:'generate_lead',event_id:dados.event_id,pagina_tipo:tipoPagina,form_origem:dados.origem});
       var zap=link('Olá! Acabei de preencher o formulário no site e quero agendar uma consulta.');
       var foi=false;function seguir(){if(foi)return;foi=true;location.href=zap}
 
       if(!ENDPOINT){setTimeout(seguir,400);return}
-      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true})
+      // formato que o CRM espera em /api/webhooks/site
+      var crm={idEnvio:dados.event_id,nome:nome,whatsapp:dados.telefone,interesse:motivo,pagina:location.href.slice(0,300),
+        mensagem:'Origem: '+dados.origem+' · '+(tipoPagina==='lp'?'Landing page':'Site')+(utm.tema?' · Tema: '+utm.tema:'')+(utm.gbraid?' · gbraid: '+utm.gbraid:'')+(utm.wbraid?' · wbraid: '+utm.wbraid:''),
+        utmSource:utm.utm_source,utmMedium:utm.utm_medium,utmCampaign:utm.utm_campaign,utmContent:utm.utm_content,utmTerm:utm.utm_term,
+        gclid:utm.gclid,fbclid:utm.fbclid,site:f.site?f.site.value:''};
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(crm),keepalive:true})
         .catch(function(){}).then(seguir);
       setTimeout(seguir,4000);
     });
