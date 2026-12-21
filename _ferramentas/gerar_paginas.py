@@ -52,10 +52,11 @@ PLANOS = [
       'Avaliação do risco de acidente vascular cerebral', 'Acompanhamento do tratamento anticoagulante, quando indicado',
       'Controle dos fatores de risco associados à arritmia', 'Orientação para a prática segura de atividade física']),
     ('obesidade', 'Obesidade e Saúde Cardiometabólica', None,
-     'Para quem quer reduzir o peso, melhorar a saúde metabólica e diminuir o risco de doenças cardiovasculares.',
+     'Para quem tem sobrepeso ou obesidade, uma doença crônica que pede tratamento contínuo. O plano é multidisciplinar: o cardiologista conduz o tratamento junto com nutricionista e profissional de Educação Física, para melhorar a saúde metabólica e diminuir o risco de doenças cardiovasculares.',
      ['Avaliação do risco cardiovascular e metabólico', 'Acompanhamento da composição corporal',
-      'Estratégias individualizadas para perda de peso', 'Tratamento medicamentoso, quando indicado',
-      'Planejamento nutricional personalizado', 'Orientação para atividade física e preservação da massa muscular',
+      'Tratamento individualizado da obesidade, conduzido pelo cardiologista', 'Tratamento medicamentoso, quando indicado',
+      'Acompanhamento com nutricionista para a orientação alimentar',
+      'Acompanhamento com profissional de Educação Física para orientar as atividades físicas e preservar a massa muscular',
       'Controle dos fatores de risco cardiometabólicos']),
     ('esporte', 'Cardiologia do Esporte e Performance', None,
      'Para atletas amadores e profissionais, e para quem quer começar ou intensificar os exercícios com segurança para o coração.',
@@ -91,7 +92,7 @@ def planos_html(pre):
       </article>'''
     return f'''<section class="pg-hero">
   <div class="cont">
-    <nav class="trilha" aria-label="Você está em"><a href="{pre}index.html">Início</a> › Planos de acompanhamento</nav>
+    <nav class="trilha" aria-label="Você está em"><a href="{pre}">Início</a> › Planos de acompanhamento</nav>
     <div class="pg-hero-grade">
       <div>
         <span class="olho">Planos de Cuidado em Cardiologia</span>
@@ -195,7 +196,7 @@ def exames_html(pre):
     </article>'''
     return f'''<section class="pg-hero">
   <div class="cont">
-    <nav class="trilha" aria-label="Você está em"><a href="{pre}index.html">Início</a> › Exames</nav>
+    <nav class="trilha" aria-label="Você está em"><a href="{pre}">Início</a> › Exames</nav>
     <div class="pg-hero-grade">
       <div>
         <span class="olho">Exames no consultório</span>

@@ -44,7 +44,7 @@ def faqs(corpo):
 def links_relativos(h, prefixo):
     """Links internos do texto: /blog/x/ -> ../x/ ; outras rotas do site antigo -> página inicial."""
     h = re.sub(r'href="/blog/([^"/]+)/?"', lambda m: f'href="{prefixo}blog/{m.group(1)}/"', h)
-    h = re.sub(r'href="/(?!/)[^"]*"', f'href="{prefixo}index.html#por-onde"', h)
+    h = re.sub(r'href="/(?!/)[^"]*"', f'href="{prefixo}#por-onde"', h)
     h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
     return h
 
@@ -65,8 +65,8 @@ def pecas_do_site():
 
 
 def ajustar_navegacao(h, prefixo):
-    h = re.sub(r'(<a\b[^>]*?)href="#(?!agendar")([^"]*)"', lambda m: f'{m.group(1)}href="{prefixo}index.html#{m.group(2)}"', h)
-    h = h.replace('href="privacidade.html"', f'href="{prefixo}privacidade.html"')
+    h = re.sub(r'(<a\b[^>]*?)href="#(?!agendar")([^"]*)"', lambda m: f'{m.group(1)}href="{prefixo}#{m.group(2)}"', h)
+    h = h.replace('href="privacidade"', f'href="{prefixo}privacidade"')
     h = re.sub(r'href="(blog|exames|acompanhamento)/', lambda m: f'href="{prefixo}{m.group(1)}/', h)
     h = h.replace('href="assets/', f'href="{prefixo}assets/').replace('src="assets/', f'src="{prefixo}assets/')
     return h
@@ -141,7 +141,7 @@ def main(origem):
         motivo = MOTIVO.get(a['categoria'], 'Prevenção e check-up do coração')
         conteudo = f'''<article class="artigo">
   <div class="cont estreito">
-    <nav class="trilha" aria-label="Você está em"><a href="{pre}index.html">Início</a> › <a href="{pre}blog/">Conteúdos</a> › {html.escape(a['categoria'])}</nav>
+    <nav class="trilha" aria-label="Você está em"><a href="{pre}">Início</a> › <a href="{pre}blog/">Conteúdos</a> › {html.escape(a['categoria'])}</nav>
     <span class="olho">{html.escape(a['categoria'])} · {html.escape(a['leitura'])} de leitura</span>
     <h1>{html.escape(a['h1'])}</h1>
     <p class="autor-linha">Por <b>Dr. Anderson Juliani</b>, cardiologista · CRM/SC 23.173 · RQE 27.868 · Publicado em {DATA_BR}</p>

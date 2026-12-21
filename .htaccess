@@ -10,6 +10,17 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Endereços limpos: quem pede /x/index.html ou /x.html vai para /x/ ou /x
+  RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+  RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+  # /x serve o arquivo x.html sem mostrar a extensão
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
   # Arquivos internos do projeto
   RewriteRule ^(_ferramentas|\.git)(/|$) - [R=404,L]
 
@@ -19,7 +30,7 @@ Options -Indexes
   RewriteRule ^(contato|consulta/agendamento)/?$ /#contato [R=301,NE,QSD,L]
   RewriteRule ^sobre/?$ /#sobre [R=301,NE,QSD,L]
   RewriteRule ^conteudos/?$ /#conteudos [R=301,NE,QSD,L]
-  RewriteRule ^(privacidade|termos)/?$ /privacidade.html [R=301,L]
+  RewriteRule ^termos/?$ /privacidade [R=301,L]
   RewriteRule ^links/?$ / [R=301,L]
   RewriteRule ^sitemap-blog\.xml$ /sitemap.xml [R=301,L]
 </IfModule>
