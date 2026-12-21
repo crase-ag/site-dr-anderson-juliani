@@ -35,17 +35,18 @@ foreach ($campos as $k => $max) {
 }
 if (empty($corpo['nome']) || empty($corpo['whatsapp'])) { http_response_code(400); echo '{"ok":false}'; exit; }
 
-$ch = curl_init($destino);
-curl_setopt_array($ch, [
-  CURLOPT_POST => true,
-  CURLOPT_POSTFIELDS => json_encode($corpo, JSON_UNESCAPED_UNICODE),
-  CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $token],
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_TIMEOUT => 8,
-]);
-$resp = curl_exec($ch);
-$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+$ctx = stream_context_create(['http' => [
+  'method' => 'POST',
+  'header' => "Content-Type: application/json\r\nAuthorization: Bearer " . $token . "\r\n",
+  'content' => json_encode($corpo, JSON_UNESCAPED_UNICODE),
+  'timeout' => 8,
+  'ignore_errors' => true,
+]]);
+$resp = @file_get_contents($destino, false, $ctx);
+$status = 0;
+foreach (($http_response_header ?? []) as $h) {
+  if (preg_match('#^HTTP/\S+\s+(\d{3})#', $h, $m)) $status = (int)$m[1];
+}
 
 if ($status >= 200 && $status < 300) { echo '{"ok":true}'; exit; }
 error_log('lead-crm: CRM respondeu ' . $status . ' ' . substr((string)$resp, 0, 300));

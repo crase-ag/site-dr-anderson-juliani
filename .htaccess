@@ -1,25 +1,51 @@
-# Site do Dr. Anderson Juliani (Hostinger, atrás do Cloudflare)
+# Site do Dr. Anderson Juliani (VPS Hostinger, Apache + PHP, atrás do Cloudflare)
 DirectoryIndex index.html
 Options -Indexes
 
-# Arquivos internos do projeto não ficam acessíveis
-RedirectMatch 404 ^/(_ferramentas|\.git)(/|$)
-<FilesMatch "\.(md|py)$|^crm-config\.php$|^\.">
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS obrigatório
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Arquivos internos do projeto
+  RewriteRule ^(_ferramentas|\.git)(/|$) - [R=404,L]
+
+  # Endereços do site antigo (React) para as páginas novas
+  RewriteRule ^(admin|painel|auth)(/.*)?$ / [R=301,L]
+  RewriteRule ^(hipertensao|tratamentos)/?$ /acompanhamento/ [R=301,L]
+  RewriteRule ^(contato|consulta/agendamento)/?$ /#contato [R=301,NE,L]
+  RewriteRule ^sobre/?$ /#sobre [R=301,NE,L]
+  RewriteRule ^conteudos/?$ /#conteudos [R=301,NE,L]
+  RewriteRule ^(privacidade|termos)/?$ /privacidade.html [R=301,L]
+  RewriteRule ^links/?$ / [R=301,L]
+  RewriteRule ^sitemap-blog\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+# Arquivos que nunca devem ser servidos
+<FilesMatch "(?i)\.(sqlite|sqlite3|db|sql|zip|bak|log|md|py|ini|env)$|^\.|^crm-config\.php$">
   Require all denied
 </FilesMatch>
 
-# Endereços do site antigo
-Redirect 301 /admin /
-Redirect 301 /sitemap-blog.xml /sitemap.xml
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 
-# Cache dos arquivos estáticos
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/webp "access plus 30 days"
-  ExpiresByType image/jpeg "access plus 30 days"
-  ExpiresByType image/png "access plus 30 days"
-  ExpiresByType image/svg+xml "access plus 30 days"
-  ExpiresByType text/css "access plus 1 day"
-  ExpiresByType application/javascript "access plus 1 day"
-  ExpiresByType text/html "access plus 0 seconds"
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
 </IfModule>
